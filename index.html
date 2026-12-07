@@ -140,6 +140,21 @@
             transition: opacity 0.2s ease, border-color 0.2s ease;
         }
 
+        .constellation-label {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4;
+            transform: translate(-50%, -50%);
+            font-family: 'Exo 2', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(125, 211, 252, 0.72);
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+            white-space: nowrap;
+            transition: opacity 0.25s ease;
+        }
+
         #hover-tooltip {
             position: fixed;
             pointer-events: none;
@@ -191,7 +206,7 @@
             <div class="absolute inset-3 rounded-full bg-gradient-to-tr from-amber-400 via-orange-500 to-blue-500 opacity-80 blur-sm animate-pulse"></div>
         </div>
         <h2 class="font-sci text-lg tracking-widest uppercase text-blue-100">Инициализация Вселенной</h2>
-        <p id="loader-status" class="text-xs text-slate-400 mt-1.5">Синтез 80 000+ звёзд, колец Сатурна и чёрной дыры...</p>
+        <p id="loader-status" class="text-xs text-slate-400 mt-1.5">Синтез галактик, 24 000 астероидов Сатурна, пульсара и TON 618...</p>
     </div>
 
     <!-- 3D Канвас -->
@@ -233,12 +248,17 @@
                 </button>
                 <button id="btn-galaxy" class="glass-btn rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_#818cf8]"></span>
-                    <span>Обзор Млечного Пути</span>
+                    <span>Млечный Путь</span>
+                </button>
+                <button id="btn-universe" class="glass-btn rounded-xl px-3 py-1.5 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_8px_#e879f9]"></span>
+                    <span>Галактики</span>
                 </button>
             </div>
 
             <div class="glass-panel rounded-2xl p-1 flex items-center gap-1">
                 <button id="btn-orbits" class="glass-btn active rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200">Орбиты</button>
+                <button id="btn-constellations" class="glass-btn active rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200">Созвездия</button>
                 <button id="btn-labels" class="glass-btn active rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-200">Названия</button>
             </div>
 
@@ -385,7 +405,7 @@
                 color: '#a8a29e',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #d6d3d1, #78716c 70%, #44403c)',
                 radius: 1.9,
-                distance: 30,
+                distance: 58,
                 orbitSpeed: 0.015,
                 rotationSpeed: 0.0035,
                 tilt: 0.03,
@@ -405,7 +425,7 @@
                 color: '#e6b87d',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #fef0c7, #d99b52 65%, #7c4a1d)',
                 radius: 3.2,
-                distance: 44,
+                distance: 92,
                 orbitSpeed: 0.011,
                 rotationSpeed: -0.0015,
                 tilt: 177.4,
@@ -425,7 +445,7 @@
                 color: '#3b82f6',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #93c5fd, #2563eb 55%, #1e3a8a)',
                 radius: 3.6,
-                distance: 62,
+                distance: 138,
                 orbitSpeed: 0.0085,
                 rotationSpeed: 0.011,
                 tilt: 23.4,
@@ -445,7 +465,7 @@
                 color: '#e0633c',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #fca583, #c84b26 65%, #69210e)',
                 radius: 2.5,
-                distance: 80,
+                distance: 190,
                 orbitSpeed: 0.0068,
                 rotationSpeed: 0.0105,
                 tilt: 25.2,
@@ -465,7 +485,7 @@
                 color: '#d99e66',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #f5deb3, #c4844c 60%, #6e4220)',
                 radius: 8.8,
-                distance: 122,
+                distance: 350,
                 orbitSpeed: 0.004,
                 rotationSpeed: 0.022,
                 tilt: 3.1,
@@ -485,7 +505,7 @@
                 color: '#e8d094',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #fcf0cc, #d4b46a 65%, #755e2c)',
                 radius: 7.4,
-                distance: 165,
+                distance: 500,
                 orbitSpeed: 0.0029,
                 rotationSpeed: 0.019,
                 tilt: 26.7,
@@ -495,7 +515,7 @@
                 period: '29,45 земных лет',
                 temp: '-140 °C',
                 moons: '146 (Титан, Энцелад...)',
-                description: 'Величественный газовый гигант, окружённый грандиозной системой колец шириной сотни тысяч километров, но толщиной всего в десятки метров. Приблизьте камеру к кольцам, чтобы увидеть тысячи вращающихся ледяных глыб и каменных обломков.',
+                description: 'Величественный газовый гигант, окружённый грандиозной системой колец шириной сотни тысяч километров, но толщиной всего в десятки метров. Здесь всё кольцо целиком собрано из 24 000 трёхмерных астероидов и ледяных глыб, вращающихся по законам Кеплера.',
                 fact: 'Щель Кассини — тёмный разрыв шириной 4 800 км между кольцами A и B — поддерживается гравитационным резонансом со спутником Мимас.'
             },
             {
@@ -505,7 +525,7 @@
                 color: '#7dd3fc',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #cffafe, #38bdf8 65%, #0369a1)',
                 radius: 4.8,
-                distance: 208,
+                distance: 670,
                 orbitSpeed: 0.002,
                 rotationSpeed: -0.014,
                 tilt: 97.8,
@@ -525,7 +545,7 @@
                 color: '#3b82f6',
                 badgeGradient: 'radial-gradient(circle at 35% 35%, #93c5fd, #2563eb 60%, #172554)',
                 radius: 4.6,
-                distance: 245,
+                distance: 840,
                 orbitSpeed: 0.0015,
                 rotationSpeed: 0.015,
                 tilt: 28.3,
@@ -539,23 +559,157 @@
                 fact: 'Скорость ветров в атмосфере Нептуна достигает 2 100 км/ч — это самые мощные ураганы в Солнечной системе.'
             },
             {
+                id: 'comet',
+                name: 'Комета Галлея',
+                type: 'Периодическая комета',
+                color: '#38bdf8',
+                badgeGradient: 'radial-gradient(circle at 35% 35%, #ffffff, #7dd3fc 55%, #0284c7)',
+                radius: 2.2,
+                distance: 140,
+                isComet: true,
+                diameter: '11 × 15 км (ядро)',
+                mass: '2,2 × 10¹⁴ кг',
+                distanceText: 'Эллиптическая орбита',
+                period: '75,3 земных года',
+                temp: 'от -200 до +77 °C',
+                moons: 'Ионный и пылевой хвосты',
+                description: 'Знаменитая короткопериодическая комета из водяного льда, пыли и замёрзших газов. При сближении с Солнцем её поверхность испаряется, образуя светящуюся кому и два хвоста, всегда направленных от Солнца.',
+                fact: 'Голубой ионный хвост кометы вытягивается строго вдоль линий солнечного ветра на десятки миллионов километров.'
+            },
+            {
+                id: 'pulsar',
+                name: 'Крабовидный пульсар',
+                type: 'Нейтронная звезда (Пульсар)',
+                color: '#22d3ee',
+                badgeGradient: 'radial-gradient(circle at 50% 50%, #ffffff 25%, #22d3ee 55%, #1e3a8a 100%)',
+                radius: 9,
+                distance: 0,
+                isDeepObject: true,
+                position: new THREE.Vector3(-1650, 420, -1400),
+                diameter: '20 км (сверхплотное ядро)',
+                mass: '1,4 массы Солнца',
+                distanceText: '6 500 св. лет (созвездие Тельца)',
+                period: '30,2 оборота в секунду',
+                temp: '1,6 × 10⁶ K',
+                moons: 'Крабовидная туманность',
+                description: 'Сверхплотный остаток взрыва сверхновой 1054 года. Мощнейшее магнитное поле разгоняет частицы вдоль полюсов, создавая два ослепительных релятивистских луча, которые вращаются в пространстве подобно космическому маяку.',
+                fact: 'Чайная ложка вещества нейтронной звезды весила бы на Земле более 1 миллиарда тонн.'
+            },
+            {
+                id: 'nebula',
+                name: 'Туманность Ориона',
+                type: 'Звёздные ясли (Эмиссионная туманность)',
+                color: '#e879f9',
+                badgeGradient: 'radial-gradient(circle at 40% 40%, #fbcfe8, #c026d3 55%, #3b0764)',
+                radius: 28,
+                distance: 0,
+                isDeepObject: true,
+                position: new THREE.Vector3(1550, -340, 1750),
+                diameter: '24 световых года',
+                mass: '2 000 масс Солнца',
+                distanceText: '1 344 св. года',
+                period: 'Коллапс газовых облаков',
+                temp: '+10 000 K (ионизированный газ)',
+                moons: 'Сотни протозвёзд',
+                description: 'Гигантское облако светящегося водорода, кислорода и космической пыли, внутри которого прямо сейчас рождаются тысячи новых звёзд и формируются протопланетные диски.',
+                fact: 'Туманность Ориона (M42) настолько яркая, что её можно увидеть на ночном небе невооружённым глазом в «мече» созвездия Ориона.'
+            },
+            {
                 id: 'blackhole',
                 name: 'Стрелец A*',
-                type: 'Сверхмассивная чёрная дыра',
+                type: 'Сверхмассивная чёрная дыра (Центр Млечного Пути)',
                 color: '#fb923c',
                 badgeGradient: 'radial-gradient(circle at 50% 50%, #000000 38%, #fff7ed 48%, #f97316 68%, #7c2d12 100%)',
                 radius: 18,
                 distance: 0,
                 isBlackHole: true,
-                position: new THREE.Vector3(460, 48, -520),
+                bhStyle: 'sgrA',
+                position: new THREE.Vector3(2600, 180, -3100),
                 diameter: '24 млн км (горизонт)',
                 mass: '4,3 млн масс Солнца',
-                distanceText: '26 670 св. лет (Центр Галактики)',
+                distanceText: 'Центр Млечного Пути (26 670 св. лет)',
                 period: 'Собственное вращение',
                 temp: '10¹⁰ K (аккреционный диск)',
                 moons: 'Миллионы звёзд ядра',
-                description: 'Сверхмассивная чёрная дыра в сердце Млечного Пути. Её чудовищная гравитация искривляет пространство-время, закручивая раскалённую плазму в аккреционный диск и загибая свет его обратной стороны над и под горизонтом событий.',
-                fact: 'Из-за релятивистского эффекта Доплера сторона аккреционного диска, движущаяся к наблюдателю, выглядит значительно ярче и голубее, чем удаляющаяся.'
+                description: 'Сверхмассивная чёрная дыра, расположенная строго в гравитационном центре нашей галактики Млечный Путь. Её чудовищное притяжение удерживает ядро галактики и изгибает свет аккреционного диска над и под горизонтом событий.',
+                fact: 'Из-за релятивистского эффекта Доплера сторона аккреционного диска, движущаяся к наблюдателю, выглядит значительно ярче и горячее.'
+            },
+            {
+                id: 'andromeda',
+                name: 'Андромеда (M31)',
+                type: 'Спиральная галактика',
+                color: '#93c5fd',
+                badgeGradient: 'radial-gradient(circle at 50% 50%, #fef3c7, #60a5fa 55%, #1e1b4b)',
+                radius: 240,
+                distance: 0,
+                isGalaxy: true,
+                position: new THREE.Vector3(-7800, 1200, 5800),
+                diameter: '220 000 световых лет',
+                mass: '1,5 × 10¹² масс Солнца',
+                distanceText: '2,54 млн св. лет',
+                period: 'Сближается со скоростью 110 км/с',
+                temp: 'Триллион звёзд',
+                moons: 'Около 20 галактик-спутников',
+                description: 'Крупнейшая спиральная галактика Местной группы, содержащая около одного триллиона звёзд — более чем вдвое больше, чем в нашем Млечном Пути.',
+                fact: 'Примерно через 4,5 миллиарда лет Андромеда и Млечный Путь столкнутся и сольются в одну гигантскую эллиптическую галактику Млекомеда.'
+            },
+            {
+                id: 'whirlpool',
+                name: 'Водоворот (M51)',
+                type: 'Спиральная галактика с компаньоном',
+                color: '#a78bfa',
+                badgeGradient: 'radial-gradient(circle at 50% 50%, #fde68a, #8b5cf6 55%, #1e1b4b)',
+                radius: 195,
+                distance: 0,
+                isGalaxy: true,
+                position: new THREE.Vector3(9200, -1400, 6800),
+                diameter: '76 000 световых лет',
+                mass: '1,6 × 10¹¹ масс Солнца',
+                distanceText: '31 млн св. лет',
+                period: 'Гравитационное слияние',
+                temp: 'Бурное звездообразование',
+                moons: 'Галактика-спутник NGC 5195',
+                description: 'Классическая спиральная галактика с идеально выраженными рукавами, закрученными гравитационным притяжением её меньшей галактики-компаньона NGC 5195.',
+                fact: 'M51 стала первой галактикой в истории астрономии, у которой в 1845 году обнаружили спиральную структуру.'
+            },
+            {
+                id: 'sombrero',
+                name: 'Сомбреро (M104)',
+                type: 'Линзовидная / Спиральная галактика',
+                color: '#fcd34d',
+                badgeGradient: 'radial-gradient(circle at 50% 50%, #ffffff, #f59e0b 55%, #1c1917)',
+                radius: 180,
+                distance: 0,
+                isGalaxy: true,
+                position: new THREE.Vector3(-5600, -2100, -7600),
+                diameter: '49 000 световых лет',
+                mass: '8 × 10¹¹ масс Солнца',
+                distanceText: '29,3 млн св. лет',
+                period: 'Сверхмассивное ядро',
+                temp: 'Мощное пылевое кольцо',
+                moons: 'Около 2 000 шаровых скоплений',
+                description: 'Узнаваемая галактика с ослепительным шаровидным балджем и идеально ровным тёмным пылевым поясом, опоясывающим её экватор.',
+                fact: 'В центре галактики Сомбреро скрывается чёрная дыра массой в 1 миллиард масс Солнца.'
+            },
+            {
+                id: 'ton618',
+                name: 'TON 618',
+                type: 'Ультрамассивная чёрная дыра (Гиперквазар)',
+                color: '#60a5fa',
+                badgeGradient: 'radial-gradient(circle at 50% 50%, #000000 32%, #e0f2fe 46%, #3b82f6 66%, #f97316 100%)',
+                radius: 48,
+                distance: 0,
+                isBlackHole: true,
+                bhStyle: 'ton618',
+                position: new THREE.Vector3(-9500, 1850, -10800),
+                diameter: '390 млрд км (горизонт)',
+                mass: '66 миллиардов масс Солнца',
+                distanceText: '10,4 млрд св. лет (созвездие Гончих Псов)',
+                period: 'Релятивистские джеты',
+                temp: '10¹² K (ярче 140 трлн Солнц)',
+                moons: 'Поглощает целые галактики',
+                description: 'Одна из самых массивных чёрных дыр, когда-либо открытых человечеством. Внутри её горизонта событий поместилось бы более 40 Солнечных систем в ряд, а из полюсов на миллионы световых лет бьют релятивистские джеты плазмы.',
+                fact: 'TON 618 сияет как гиперяркий квазар — её аккреционный диск излучает больше света, чем весь Млечный Путь вместе взятый в 700 раз.'
             }
         ];
 
@@ -566,9 +720,16 @@
         let raycaster, pointer;
         let galaxyGroup, deepStarMat, spikeStarMat, milkyWayStarMat, solarGroup, asteroidBeltMesh;
         let sunShaderMat, sunRaysMat, sunFlareMat, solarWindStreaksMat, solarFlareMats = [];
-        let saturnRingShaderMat, saturnRocksMesh, saturnMeshRef;
+        let saturnRocksMat, saturnMeshRef;
         let earthShaderMat, earthAtmoMat, earthCloudsMesh;
-        let blackHoleGroup, bhDiskMat, bhLensingMat, bhInfallStreaksMat;
+
+        const blackHoleSystems = [];
+        const otherGalaxies = [];
+        let pulsarSystem = null;
+        let nebulaGroup = null;
+        let cometSystem = null;
+        let constellationGroup = null;
+        const constellationLabels = [];
 
         const celestialObjects = [];
         const clickableMeshes = [];
@@ -579,6 +740,7 @@
         let timeScale = 1.0;
         let showOrbits = true;
         let showLabels = true;
+        let showConstellations = true;
         let simTime = 0;
 
         let focusedObj = null;
@@ -641,8 +803,30 @@
             return val;
         }
 
-        function createPlanetTexture(id) {
-            const w = 512, h = 256;
+        // Генерация списка реалистичных кратеров на сфере (для Меркурия, Марса и Луны)
+        function generateCraters(count, seed) {
+            const craters = [];
+            let s = seed;
+            const rand = () => {
+                s = (s * 16807) % 2147483647;
+                return (s - 1) / 2147483646;
+            };
+            for (let i = 0; i < count; i++) {
+                const theta = rand() * Math.PI * 2;
+                const phi = Math.acos(2 * rand() - 1);
+                craters.push({
+                    x: Math.sin(phi) * Math.cos(theta),
+                    y: Math.cos(phi),
+                    z: Math.sin(phi) * Math.sin(theta),
+                    r: 0.045 + Math.pow(rand(), 3.2) * 0.28,
+                    depth: 0.55 + rand() * 0.45
+                });
+            }
+            return craters;
+        }
+
+        function createPlanetTextures(id) {
+            const w = 1024, h = 512;
             const canvas = document.createElement('canvas');
             canvas.width = w;
             canvas.height = h;
@@ -650,162 +834,286 @@
             const imgData = ctx.createImageData(w, h);
             const data = imgData.data;
 
+            const needsBump = (id === 'mercury' || id === 'mars' || id === 'moon' || id === 'jupiter' || id === 'venus');
+            let bumpCanvas, bCtx, bImg, bData;
+            if (needsBump) {
+                bumpCanvas = document.createElement('canvas');
+                bumpCanvas.width = w;
+                bumpCanvas.height = h;
+                bCtx = bumpCanvas.getContext('2d');
+                bImg = bCtx.createImageData(w, h);
+                bData = bImg.data;
+            }
+
+            const craters = (id === 'mercury') ? generateCraters(85, 1337)
+                          : (id === 'moon') ? generateCraters(75, 4242)
+                          : (id === 'mars') ? generateCraters(45, 7771) : null;
+
             for (let y = 0; y < h; y++) {
                 const v = y / h;
-                const lat = (v - 0.5) * Math.PI;
+                const phi = v * Math.PI;
+                const sinPhi = Math.sin(phi);
+                const cosPhi = Math.cos(phi);
+
                 for (let x = 0; x < w; x++) {
                     const u = x / w;
-                    // Бесшовная проекция по горизонтали
-                    const nx = Math.cos(u * Math.PI * 2) * 2.2 + 3.0;
-                    const nz = Math.sin(u * Math.PI * 2) * 2.2 + 3.0;
-                    const ny = v * 4.4;
+                    const theta = u * Math.PI * 2;
+                    const sx = sinPhi * Math.cos(theta);
+                    const sy = cosPhi;
+                    const sz = sinPhi * Math.sin(theta);
+
+                    const nx = Math.cos(theta) * 2.3 + 3.0;
+                    const nz = Math.sin(theta) * 2.3 + 3.0;
+                    const ny = v * 4.6;
                     const idx = (y * w + x) * 4;
 
                     let r = 128, g = 128, b = 128;
+                    let heightVal = 0.5;
 
-                    if (id === 'mercury') {
-                        const n = fbm2D(nx + nz * 0.4, ny, 5, 11);
-                        const cr = fbm2D(nx * 3.1, ny * 3.1, 4, 29);
-                        const crater = cr < 0.32 ? (0.32 - cr) * 2.2 : 0;
-                        const base = 105 + n * 85 - crater * 55;
-                        r = base * 1.03; g = base * 0.99; b = base * 0.95;
-                    } else if (id === 'venus') {
-                        const swirl = fbm2D(nx * 1.3 + Math.sin(v * 10) * 0.4, ny * 2.4, 5, 42);
-                        const band = Math.sin(v * Math.PI * 6 + swirl * 4) * 0.5 + 0.5;
-                        r = 205 + band * 35 + swirl * 18;
-                        g = 158 + band * 35 + swirl * 22;
-                        b = 92 + band * 25 + swirl * 18;
-                    } else if (id === 'mars') {
-                        const n = fbm2D(nx * 1.5, ny * 1.5, 5, 77);
-                        const dark = fbm2D(nx * 2.4 + 2, ny * 2.4, 4, 91);
-                        const polar = Math.abs(v - 0.5) > 0.44 - n * 0.04;
-                        if (polar) {
-                            r = 232; g = 228; b = 224;
+                    if (id === 'mercury' || id === 'moon') {
+                        const seedBase = id === 'mercury' ? 11 : 512;
+                        const n = fbm2D(nx + nz * 0.45, ny, 5, seedBase);
+                        const micro = fbm2D(nx * 4.2, ny * 4.2, 3, seedBase + 17);
+                        let craterH = 0;
+                        let ejecta = 0;
+
+                        for (let c = 0; c < craters.length; c++) {
+                            const cr = craters[c];
+                            const dot = sx * cr.x + sy * cr.y + sz * cr.z;
+                            const distSq = Math.max(0, 2.0 - 2.0 * dot);
+                            const rSq = cr.r * cr.r;
+                            if (distSq < rSq * 2.2) {
+                                const d = Math.sqrt(distSq) / cr.r;
+                                if (d < 0.85) {
+                                    // Чаша кратера
+                                    const bowl = (1.0 - (d / 0.85) * (d / 0.85));
+                                    craterH -= bowl * 0.38 * cr.depth;
+                                } else if (d < 1.18) {
+                                    // Приподнятый вал кратера
+                                    const rim = Math.sin(((d - 0.85) / 0.33) * Math.PI);
+                                    craterH += rim * 0.16 * cr.depth;
+                                    ejecta += rim * 0.14;
+                                }
+                            }
+                        }
+
+                        heightVal = Math.max(0, Math.min(1, 0.48 + (n - 0.5) * 0.48 + (micro - 0.5) * 0.18 + craterH));
+                        if (id === 'mercury') {
+                            const base = 78 + heightVal * 112 + ejecta * 60;
+                            r = base * 1.04; g = base * 0.99; b = base * 0.94;
                         } else {
-                            const rust = 0.55 + n * 0.45 - (dark < 0.42 ? 0.25 : 0);
-                            r = 185 * rust + 35;
-                            g = 82 * rust + 15;
-                            b = 46 * rust + 10;
+                            const maria = fbm2D(nx * 0.85, ny * 0.85, 3, 521);
+                            const darkPatch = maria < 0.44 ? 0.68 : 1.0;
+                            const base = (82 + heightVal * 118 + ejecta * 65) * darkPatch;
+                            r = base; g = base * 0.99; b = base * 0.97;
+                        }
+                    } else if (id === 'venus') {
+                        // Характерные V-образные (шевронные) облачные вихри суперротации Венеры
+                        const latCurve = Math.abs(v - 0.5) * 2.2;
+                        const chevron = u * Math.PI * 2 + latCurve * latCurve * 2.6;
+                        const vx = Math.cos(chevron) * 2.0 + 4.0;
+                        const vz = Math.sin(chevron) * 2.0 + 4.0;
+                        const swirl = fbm2D(vx + vz * 0.4, ny * 2.2, 5, 42);
+                        const fine = fbm2D(vx * 3.0, ny * 5.0, 4, 58);
+                        const band = Math.sin(v * Math.PI * 7.5 + swirl * 4.2) * 0.5 + 0.5;
+                        heightVal = 0.4 + swirl * 0.4 + fine * 0.2;
+                        r = 198 + band * 38 + swirl * 22;
+                        g = 152 + band * 40 + swirl * 24;
+                        b = 88 + band * 28 + swirl * 22;
+                    } else if (id === 'mars') {
+                        const n = fbm2D(nx * 1.6, ny * 1.6, 5, 77);
+                        const fine = fbm2D(nx * 5.0, ny * 5.0, 3, 83);
+                        const dark = fbm2D(nx * 2.1 + 1.5, ny * 2.1, 4, 91);
+
+                        // Долина Маринер (гигантский экваториальный каньон)
+                        const canyonU = Math.abs(u - 0.52);
+                        const canyonV = Math.abs(v - 0.54 + Math.sin(u * 25.0) * 0.015);
+                        const canyon = (canyonU < 0.14 && canyonV < 0.022)
+                            ? Math.cos((canyonU / 0.14) * Math.PI * 0.5) * Math.cos((canyonV / 0.022) * Math.PI * 0.5)
+                            : 0;
+
+                        let craterH = 0;
+                        for (let c = 0; c < craters.length; c++) {
+                            const cr = craters[c];
+                            const dot = sx * cr.x + sy * cr.y + sz * cr.z;
+                            const distSq = Math.max(0, 2.0 - 2.0 * dot);
+                            if (distSq < cr.r * cr.r * 1.6) {
+                                const d = Math.sqrt(distSq) / cr.r;
+                                if (d < 0.85) craterH -= (1.0 - (d / 0.85) * (d / 0.85)) * 0.28 * cr.depth;
+                                else if (d < 1.15) craterH += Math.sin(((d - 0.85) / 0.3) * Math.PI) * 0.12 * cr.depth;
+                            }
+                        }
+
+                        heightVal = Math.max(0, Math.min(1, 0.5 + (n - 0.5) * 0.55 + (fine - 0.5) * 0.2 + craterH - canyon * 0.45));
+                        const polar = Math.abs(v - 0.5) > 0.445 - n * 0.035;
+                        if (polar) {
+                            r = 236; g = 232; b = 228;
+                            heightVal = 0.72;
+                        } else {
+                            const basalt = dark < 0.43 ? (0.43 - dark) * 1.45 : 0;
+                            const rust = 0.52 + n * 0.42 + fine * 0.14 - basalt - canyon * 0.28;
+                            r = Math.max(45, 198 * rust + 30);
+                            g = Math.max(24, 86 * rust + 14);
+                            b = Math.max(16, 48 * rust + 10);
                         }
                     } else if (id === 'jupiter') {
-                        const turb = fbm2D(nx * 2.5, ny * 5.0, 5, 108) * 0.09;
-                        const bandVal = Math.sin((v + turb) * Math.PI * 13);
-                        const subBand = Math.cos((v + turb * 1.5) * Math.PI * 26);
-                        const mix = bandVal * 0.5 + 0.5;
-                        r = 175 + mix * 60 + subBand * 12;
-                        g = 128 + mix * 68 + subBand * 10;
-                        b = 88 + mix * 58 + subBand * 8;
+                        const turb = fbm2D(nx * 2.6, ny * 5.2, 5, 108) * 0.085;
+                        const eddy = fbm2D(nx * 6.0, ny * 11.0, 4, 119) * 0.035;
+                        const vv = v + turb + eddy;
+                        const band1 = Math.sin(vv * Math.PI * 14.0);
+                        const band2 = Math.cos(vv * Math.PI * 28.0);
+                        const mixVal = band1 * 0.5 + 0.5;
+                        const polarTone = Math.abs(v - 0.5) > 0.36 ? 0.84 : 1.0;
 
-                        // Большое Красное Пятно
+                        r = (162 + mixVal * 72 + band2 * 14) * polarTone;
+                        g = (116 + mixVal * 76 + band2 * 12) * polarTone;
+                        b = (78 + mixVal * 68 + band2 * 10) * polarTone;
+                        heightVal = 0.45 + mixVal * 0.35 + band2 * 0.1;
+
+                        // Большое Красное Пятно с закрученным вихрем внутри
                         const du = (u - 0.35);
-                        const dv = (v - 0.64);
-                        const grsDist = Math.sqrt((du * du) / (0.065 * 0.065) + (dv * dv) / (0.042 * 0.042));
-                        if (grsDist < 1.0) {
-                            const f = Math.pow(1.0 - grsDist, 0.7);
-                            r = r * (1 - f) + 215 * f;
-                            g = g * (1 - f) + 84 * f;
-                            b = b * (1 - f) + 52 * f;
+                        const dv = (v - 0.635);
+                        const grsDist = Math.sqrt((du * du) / (0.062 * 0.062) + (dv * dv) / (0.04 * 0.04));
+                        if (grsDist < 1.15) {
+                            const ang = Math.atan2(dv * 1.55, du);
+                            const spiral = Math.sin(ang * 3.0 + grsDist * 14.0) * 0.5 + 0.5;
+                            const f = Math.pow(Math.max(0, 1.0 - grsDist / 1.15), 0.75);
+                            const grsR = 205 + spiral * 32;
+                            const grsG = 72 + spiral * 36;
+                            const grsB = 42 + spiral * 22;
+                            r = r * (1 - f) + grsR * f;
+                            g = g * (1 - f) + grsG * f;
+                            b = b * (1 - f) + grsB * f;
+                            heightVal += f * 0.25;
                         }
                     } else if (id === 'saturn') {
-                        const turb = fbm2D(nx * 1.8, ny * 4.0, 4, 212) * 0.04;
-                        const band = Math.sin((v + turb) * Math.PI * 16) * 0.5 + 0.5;
-                        const polarDark = Math.abs(v - 0.5) > 0.38 ? 0.82 : 1.0;
-                        r = (195 + band * 42) * polarDark;
-                        g = (172 + band * 38) * polarDark;
-                        b = (122 + band * 34) * polarDark;
+                        const turb = fbm2D(nx * 1.8, ny * 4.2, 4, 212) * 0.032;
+                        const band = Math.sin((v + turb) * Math.PI * 18) * 0.5 + 0.5;
+                        const fineBand = Math.cos((v + turb * 1.4) * Math.PI * 36) * 0.5 + 0.5;
+                        const polarHex = Math.abs(v - 0.5) > 0.41 ? 0.78 : 1.0;
+                        r = (188 + band * 44 + fineBand * 12) * polarHex;
+                        g = (166 + band * 40 + fineBand * 10) * polarHex;
+                        b = (118 + band * 34 + fineBand * 10) * (polarHex < 1 ? 0.92 : 1.0);
                     } else if (id === 'uranus') {
-                        const n = fbm2D(nx * 1.2, ny * 2.5, 4, 305);
-                        const band = Math.sin(v * Math.PI * 6) * 0.08;
-                        r = 115 + n * 25 + band * 30;
-                        g = 205 + n * 22 + band * 25;
-                        b = 225 + n * 18 + band * 20;
+                        const n = fbm2D(nx * 1.3, ny * 2.8, 4, 305);
+                        const band = Math.sin(v * Math.PI * 7) * 0.07;
+                        const polarHood = v < 0.22 ? (0.22 - v) * 0.85 : 0;
+                        r = 112 + n * 24 + band * 26 + polarHood * 65;
+                        g = 202 + n * 22 + band * 22 + polarHood * 35;
+                        b = 224 + n * 18 + band * 18 + polarHood * 25;
                     } else if (id === 'neptune') {
-                        const turb = fbm2D(nx * 2.2, ny * 4.5, 5, 419);
-                        const band = Math.sin((v + turb * 0.06) * Math.PI * 10) * 0.5 + 0.5;
-                        const storm = turb > 0.72 ? (turb - 0.72) * 2.4 : 0;
-                        r = 32 + band * 26 + storm * 145;
-                        g = 72 + band * 48 + storm * 155;
-                        b = 175 + band * 62 + storm * 80;
-                    } else if (id === 'moon') {
-                        const n = fbm2D(nx * 2.2, ny * 2.2, 5, 512);
-                        const maria = fbm2D(nx * 1.1, ny * 1.1, 3, 521);
-                        const val = (maria < 0.45 ? 95 : 155) + n * 55;
-                        r = val; g = val; b = val * 0.98;
+                        const turb = fbm2D(nx * 2.4, ny * 5.2, 5, 419);
+                        const band = Math.sin((v + turb * 0.055) * Math.PI * 11) * 0.5 + 0.5;
+                        const cirrus = turb > 0.71 ? Math.pow((turb - 0.71) / 0.29, 1.4) : 0;
+
+                        // Большое Тёмное Пятно Нептуна
+                        const du = u - 0.62, dv = v - 0.58;
+                        const gds = Math.sqrt((du * du) / (0.055 * 0.055) + (dv * dv) / (0.035 * 0.035));
+                        const darkSpot = gds < 1.0 ? (1.0 - gds) * 0.48 : 0;
+
+                        r = (26 + band * 26) * (1 - darkSpot) + cirrus * 175;
+                        g = (68 + band * 52) * (1 - darkSpot) + cirrus * 185;
+                        b = (176 + band * 64) * (1 - darkSpot * 0.6) + cirrus * 80;
                     }
 
                     data[idx] = Math.max(0, Math.min(255, r));
                     data[idx + 1] = Math.max(0, Math.min(255, g));
                     data[idx + 2] = Math.max(0, Math.min(255, b));
                     data[idx + 3] = 255;
+
+                    if (needsBump) {
+                        const bv = Math.max(0, Math.min(255, Math.floor(heightVal * 255)));
+                        bData[idx] = bv;
+                        bData[idx + 1] = bv;
+                        bData[idx + 2] = bv;
+                        bData[idx + 3] = 255;
+                    }
                 }
             }
 
             ctx.putImageData(imgData, 0, 0);
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.colorSpace = THREE.SRGBColorSpace;
-            return tex;
+            const map = new THREE.CanvasTexture(canvas);
+            map.colorSpace = THREE.SRGBColorSpace;
+            map.anisotropy = 8;
+
+            let bumpMap = null;
+            if (needsBump) {
+                bCtx.putImageData(bImg, 0, 0);
+                bumpMap = new THREE.CanvasTexture(bumpCanvas);
+                bumpMap.anisotropy = 4;
+            }
+            return { map, bumpMap };
         }
 
-        // Генерация дневной, ночной (огни городов) и облачной текстур Земли
+        // Генерация дневной, ночной (огни городов), облачной и спекулярной/высотной карт Земли (1024x512)
         function createEarthTextures() {
-            const w = 512, h = 256;
+            const w = 1024, h = 512;
             const dayCanvas = document.createElement('canvas');
             const nightCanvas = document.createElement('canvas');
             const cloudCanvas = document.createElement('canvas');
-            dayCanvas.width = nightCanvas.width = cloudCanvas.width = w;
-            dayCanvas.height = nightCanvas.height = cloudCanvas.height = h;
+            const specCanvas = document.createElement('canvas');
+            dayCanvas.width = nightCanvas.width = cloudCanvas.width = specCanvas.width = w;
+            dayCanvas.height = nightCanvas.height = cloudCanvas.height = specCanvas.height = h;
 
             const dCtx = dayCanvas.getContext('2d');
             const nCtx = nightCanvas.getContext('2d');
             const cCtx = cloudCanvas.getContext('2d');
+            const sCtx = specCanvas.getContext('2d');
 
             const dImg = dCtx.createImageData(w, h);
             const nImg = nCtx.createImageData(w, h);
             const cImg = cCtx.createImageData(w, h);
+            const sImg = sCtx.createImageData(w, h);
 
             for (let y = 0; y < h; y++) {
                 const v = y / h;
-                const polarDist = Math.abs(v - 0.5) * 2.0; // 0 на экваторе, 1 на полюсах
+                const polarDist = Math.abs(v - 0.5) * 2.0;
                 for (let x = 0; x < w; x++) {
                     const u = x / w;
-                    const nx = Math.cos(u * Math.PI * 2) * 1.9 + 5.0;
-                    const nz = Math.sin(u * Math.PI * 2) * 1.9 + 5.0;
-                    const ny = v * 3.8;
+                    const nx = Math.cos(u * Math.PI * 2) * 2.0 + 5.0;
+                    const nz = Math.sin(u * Math.PI * 2) * 2.0 + 5.0;
+                    const ny = v * 4.0;
                     const idx = (y * w + x) * 4;
 
                     const cont = fbm2D(nx + nz * 0.35, ny, 5, 33);
-                    const detail = fbm2D(nx * 3.2, ny * 3.2, 4, 64);
+                    const detail = fbm2D(nx * 3.8, ny * 3.8, 4, 64);
                     const isIce = polarDist > 0.84 - cont * 0.1;
 
                     let dr, dg, db;
                     let nr = 0, ng = 0, nb = 0;
+                    let isWater = 0;
+                    let elevVal = 0;
 
                     if (isIce) {
                         dr = 236; dg = 242; db = 248;
-                    } else if (cont > 0.51) {
-                        // Суша: леса, пустыни, горы
-                        const elev = (cont - 0.51) / 0.49;
-                        const arid = Math.max(0, 1 - Math.abs(polarDist - 0.25) * 4.5) * detail;
-                        dr = 48 + arid * 125 + elev * 85;
-                        dg = 96 + arid * 65 + elev * 52;
-                        db = 44 + arid * 32 + elev * 35;
+                        elevVal = 145;
+                    } else if (cont > 0.505) {
+                        const elev = (cont - 0.505) / 0.495;
+                        elevVal = Math.min(255, Math.floor(110 + elev * 145 + detail * 45));
+                        const arid = Math.max(0, 1 - Math.abs(polarDist - 0.26) * 4.2) * detail;
+                        const snowPeak = elev > 0.62 ? (elev - 0.62) * 2.5 : 0;
 
-                        // Ночные огни городов на побережьях и в умеренных широтах
-                        if (polarDist < 0.72 && elev < 0.35) {
-                            const cityNoise = fbm2D(nx * 9.0, ny * 9.0, 3, 999);
-                            if (cityNoise > 0.64) {
-                                const glow = Math.min(1, (cityNoise - 0.64) * 5.2);
+                        dr = 38 + arid * 138 + elev * 88 + snowPeak * 90;
+                        dg = 86 + arid * 74 + elev * 56 + snowPeak * 95;
+                        db = 38 + arid * 36 + elev * 38 + snowPeak * 105;
+
+                        if (polarDist < 0.72 && elev < 0.34) {
+                            const cityNoise = fbm2D(nx * 10.5, ny * 10.5, 3, 999);
+                            if (cityNoise > 0.63) {
+                                const glow = Math.min(1, (cityNoise - 0.63) * 5.6);
                                 nr = 255 * glow;
-                                ng = 195 * glow;
-                                nb = 95 * glow;
+                                ng = 192 * glow;
+                                nb = 92 * glow;
                             }
                         }
                     } else {
-                        // Океаны
-                        const depth = cont / 0.51;
-                        dr = 12 + depth * 22;
-                        dg = 38 + depth * 56;
-                        db = 92 + depth * 95;
+                        isWater = 255;
+                        elevVal = 40;
+                        const depth = cont / 0.505;
+                        const shelf = Math.pow(depth, 4.0);
+                        dr = 8 + depth * 18 + shelf * 16;
+                        dg = 28 + depth * 48 + shelf * 44;
+                        db = 76 + depth * 92 + shelf * 38;
                     }
 
                     dImg.data[idx] = Math.min(255, dr);
@@ -818,11 +1126,18 @@
                     nImg.data[idx + 2] = Math.min(255, nb);
                     nImg.data[idx + 3] = 255;
 
-                    // Облака
-                    const cl = fbm2D(nx * 2.1 + 10, ny * 2.6 + 4, 5, 701);
-                    const cloudAlpha = cl > 0.54 ? Math.min(255, (cl - 0.54) * 580) : 0;
-                    cImg.data[idx] = 250;
-                    cImg.data[idx + 1] = 252;
+                    // R = маска океана (для солнечного блика), G = карта высот (для рельефа гор)
+                    sImg.data[idx] = isWater;
+                    sImg.data[idx + 1] = elevVal;
+                    sImg.data[idx + 2] = 0;
+                    sImg.data[idx + 3] = 255;
+
+                    // Закрученные циклонические облака
+                    const swirl = Math.sin(v * 14.0 + cont * 4.0) * 0.25;
+                    const cl = fbm2D(nx * 2.2 + 10 + swirl, ny * 2.8 + 4, 5, 701);
+                    const cloudAlpha = cl > 0.53 ? Math.min(255, (cl - 0.53) * 610) : 0;
+                    cImg.data[idx] = 248;
+                    cImg.data[idx + 1] = 251;
                     cImg.data[idx + 2] = 255;
                     cImg.data[idx + 3] = cloudAlpha;
                 }
@@ -831,15 +1146,19 @@
             dCtx.putImageData(dImg, 0, 0);
             nCtx.putImageData(nImg, 0, 0);
             cCtx.putImageData(cImg, 0, 0);
+            sCtx.putImageData(sImg, 0, 0);
 
             const dayTex = new THREE.CanvasTexture(dayCanvas);
             dayTex.colorSpace = THREE.SRGBColorSpace;
+            dayTex.anisotropy = 8;
             const nightTex = new THREE.CanvasTexture(nightCanvas);
             nightTex.colorSpace = THREE.SRGBColorSpace;
             const cloudTex = new THREE.CanvasTexture(cloudCanvas);
             cloudTex.colorSpace = THREE.SRGBColorSpace;
+            cloudTex.anisotropy = 8;
+            const specTex = new THREE.CanvasTexture(specCanvas);
 
-            return { dayTex, nightTex, cloudTex };
+            return { dayTex, nightTex, cloudTex, specTex };
         }
 
         // =========================================================================
@@ -849,10 +1168,10 @@
             const container = document.getElementById('canvas-container');
 
             scene = new THREE.Scene();
-            scene.background = new THREE.Color('#010205');
+            scene.background = new THREE.Color('#000103');
 
-            camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.15, 22000);
-            camera.position.set(0, 125, 255);
+            camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.15, 120000);
+            camera.position.set(0, 260, 560);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
             renderer.setSize(window.innerWidth, window.innerHeight);
@@ -878,9 +1197,9 @@
             controls.enableDamping = true;
             controls.dampingFactor = 0.055;
             controls.rotateSpeed = 0.68;
-            controls.zoomSpeed = 1.15;
+            controls.zoomSpeed = 1.25;
             controls.minDistance = 1.1;
-            controls.maxDistance = 3800;
+            controls.maxDistance = 28000;
 
             controls.addEventListener('start', () => {
                 cameraTransition.active = false;
@@ -899,10 +1218,15 @@
 
             // Построение Вселенной
             createDeepSpaceStars();
+            createConstellations();
             createMilkyWayGalaxy();
+            createOtherGalaxies();
             createSolarSystem();
             createAsteroidBelt();
-            createBlackHole();
+            createComet();
+            createPulsar();
+            createOrionNebula();
+            createAllBlackHoles();
 
             buildPlanetDock();
             setupEvents();
@@ -913,54 +1237,50 @@
         }
 
         // =========================================================================
-        // 2. ФОТОРЕАЛИСТИЧНЫЕ ЗВЁЗДЫ (18 000+ ТОЧЕЧНЫХ + 150 С ДИФРАКЦИОННЫМИ ЛУЧАМИ)
+        // 2. РЕАЛИСТИЧНЫЕ ЗВЁЗДЫ ГЛУБОКОГО КОСМОСА + ДИФРАКЦИОННЫЕ ЛУЧИ (ХАББЛ)
         // =========================================================================
         function createDeepSpaceStars() {
-            const count = 18000;
-            const positions = new Float32Array(count * 3);
-            const colors = new Float32Array(count * 3);
-            const sizes = new Float32Array(count);
-            const phases = new Float32Array(count);
-
+            // Спектральные классы звёзд: O, B, A, F, G, K, M
             const spectralPalette = [
-                { col: new THREE.Color('#9dbbff'), weight: 0.07 },
-                { col: new THREE.Color('#d2e0ff'), weight: 0.15 },
-                { col: new THREE.Color('#fafaff'), weight: 0.28 },
-                { col: new THREE.Color('#fff3d9'), weight: 0.25 },
-                { col: new THREE.Color('#ffd09b'), weight: 0.16 },
-                { col: new THREE.Color('#ffad60'), weight: 0.09 }
+                new THREE.Color('#9bb2ff'), // O/B голубые
+                new THREE.Color('#cad7ff'), // A бело-голубые
+                new THREE.Color('#f8f7ff'), // F белые
+                new THREE.Color('#fff4ea'), // G жёлто-белые
+                new THREE.Color('#ffd2a1'), // K оранжевые
+                new THREE.Color('#ffcc6f')  // M красно-оранжевые
             ];
 
-            for (let i = 0; i < count; i++) {
-                const r = 5200 + Math.random() * 4200;
+            // 18 000 острых мерцающих звёзд фона
+            const starCount = 18000;
+            const positions = new Float32Array(starCount * 3);
+            const colors = new Float32Array(starCount * 3);
+            const sizes = new Float32Array(starCount);
+            const phases = new Float32Array(starCount);
+
+            for (let i = 0; i < starCount; i++) {
+                const r = 22000 + Math.random() * 26000;
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.acos(2 * Math.random() - 1);
 
                 positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-                positions[i * 3 + 2] = r * Math.cos(phi);
+                positions[i * 3 + 1] = r * Math.cos(phi);
+                positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-                let pick = Math.random(), acc = 0, c = spectralPalette[2].col;
-                for (const s of spectralPalette) {
-                    acc += s.weight;
-                    if (pick <= acc) { c = s.col; break; }
-                }
+                const col = spectralPalette[Math.floor(Math.pow(Math.random(), 0.85) * spectralPalette.length)];
+                const brightness = 0.28 + Math.pow(Math.random(), 2.8) * 0.88;
+                colors[i * 3] = col.r * brightness;
+                colors[i * 3 + 1] = col.g * brightness;
+                colors[i * 3 + 2] = col.b * brightness;
 
-                const power = Math.pow(Math.random(), 6.5);
-                const brightness = 0.22 + power * 1.65;
-                colors[i * 3] = c.r * brightness;
-                colors[i * 3 + 1] = c.g * brightness;
-                colors[i * 3 + 2] = c.b * brightness;
-
-                sizes[i] = 1.0 + power * 2.4;
+                sizes[i] = 1.0 + Math.pow(Math.random(), 4.2) * 3.1;
                 phases[i] = Math.random() * Math.PI * 2;
             }
 
-            const geo = new THREE.BufferGeometry();
-            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-            geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
-            geo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
+            const starGeo = new THREE.BufferGeometry();
+            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            starGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+            starGeo.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
 
             deepStarMat = new THREE.ShaderMaterial({
                 uniforms: {
@@ -970,81 +1290,13 @@
                 vertexShader: `
                     attribute float aSize;
                     attribute float aPhase;
-                    varying vec3 vColor;
-                    varying float vTwinkle;
                     uniform float uTime;
                     uniform float uPixelRatio;
-                    void main() {
-                        vColor = color;
-                        vTwinkle = 0.85 + 0.15 * sin(uTime * 2.2 + aPhase);
-                        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-                        gl_PointSize = clamp(aSize * uPixelRatio, 1.0, 4.0);
-                        gl_Position = projectionMatrix * mvPosition;
-                    }
-                `,
-                fragmentShader: `
                     varying vec3 vColor;
                     varying float vTwinkle;
                     void main() {
-                        vec2 uv = gl_PointCoord - vec2(0.5);
-                        float d = length(uv);
-                        if (d > 0.5) discard;
-                        float core = exp(-d * d * 48.0);
-                        gl_FragColor = vec4(vColor * vTwinkle, core);
-                    }
-                `,
-                vertexColors: true,
-                transparent: true,
-                depthWrite: false,
-                blending: THREE.AdditiveBlending
-            });
-            scene.add(new THREE.Points(geo, deepStarMat));
-
-            // 150 ярких звёзд с 4-лучевыми дифракционными крестами
-            const spikeCount = 150;
-            const sPos = new Float32Array(spikeCount * 3);
-            const sCol = new Float32Array(spikeCount * 3);
-            const sSize = new Float32Array(spikeCount);
-            const sPhase = new Float32Array(spikeCount);
-
-            for (let i = 0; i < spikeCount; i++) {
-                const r = 5500 + Math.random() * 3000;
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-                sPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                sPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-                sPos[i * 3 + 2] = r * Math.cos(phi);
-
-                const c = spectralPalette[Math.floor(Math.random() * spectralPalette.length)].col;
-                const br = 1.15 + Math.random() * 0.7;
-                sCol[i * 3] = c.r * br;
-                sCol[i * 3 + 1] = c.g * br;
-                sCol[i * 3 + 2] = c.b * br;
-                sSize[i] = 18.0 + Math.random() * 24.0;
-                sPhase[i] = Math.random() * Math.PI * 2;
-            }
-
-            const sGeo = new THREE.BufferGeometry();
-            sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
-            sGeo.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
-            sGeo.setAttribute('aSize', new THREE.BufferAttribute(sSize, 1));
-            sGeo.setAttribute('aPhase', new THREE.BufferAttribute(sPhase, 1));
-
-            spikeStarMat = new THREE.ShaderMaterial({
-                uniforms: {
-                    uTime: { value: 0 },
-                    uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
-                },
-                vertexShader: `
-                    attribute float aSize;
-                    attribute float aPhase;
-                    varying vec3 vColor;
-                    varying float vTwinkle;
-                    uniform float uTime;
-                    uniform float uPixelRatio;
-                    void main() {
                         vColor = color;
-                        vTwinkle = 0.82 + 0.18 * sin(uTime * 1.9 + aPhase);
+                        vTwinkle = 0.82 + 0.18 * sin(uTime * (1.2 + fract(aPhase) * 2.4) + aPhase * 6.2831);
                         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
                         gl_PointSize = aSize * uPixelRatio;
                         gl_Position = projectionMatrix * mvPos;
@@ -1054,14 +1306,12 @@
                     varying vec3 vColor;
                     varying float vTwinkle;
                     void main() {
-                        vec2 p = gl_PointCoord - vec2(0.5);
-                        float d = length(p);
-                        if (d > 0.5) discard;
-                        float core = exp(-d * d * 260.0);
-                        float hSpike = exp(-abs(p.y) * 95.0) * exp(-abs(p.x) * 6.5);
-                        float vSpike = exp(-abs(p.x) * 95.0) * exp(-abs(p.y) * 6.5);
-                        float intensity = core * 1.5 + (hSpike + vSpike) * 0.75;
-                        gl_FragColor = vec4(vColor * vTwinkle * intensity, clamp(intensity, 0.0, 1.0));
+                        vec2 uv = gl_PointCoord - 0.5;
+                        float d = length(uv) * 2.0;
+                        if (d > 1.0) discard;
+                        // Острое точечное ядро без размытого «пузырька»
+                        float core = exp(-d * d * 9.0);
+                        gl_FragColor = vec4(vColor * vTwinkle * 1.15, core);
                     }
                 `,
                 vertexColors: true,
@@ -1069,56 +1319,128 @@
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
             });
-            scene.add(new THREE.Points(sGeo, spikeStarMat));
+            scene.add(new THREE.Points(starGeo, deepStarMat));
+
+            // 160 ярких навигационных звёзд с 4-лучевыми дифракционными крестами
+            const spikeCount = 160;
+            const spPos = new Float32Array(spikeCount * 3);
+            const spCol = new Float32Array(spikeCount * 3);
+            const spSize = new Float32Array(spikeCount);
+            const spPhase = new Float32Array(spikeCount);
+
+            for (let i = 0; i < spikeCount; i++) {
+                const r = 21000 + Math.random() * 22000;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+
+                spPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                spPos[i * 3 + 1] = r * Math.cos(phi);
+                spPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+                const col = spectralPalette[Math.floor(Math.random() * spectralPalette.length)];
+                spCol[i * 3] = col.r;
+                spCol[i * 3 + 1] = col.g;
+                spCol[i * 3 + 2] = col.b;
+
+                spSize[i] = 16.0 + Math.random() * 22.0;
+                spPhase[i] = Math.random() * Math.PI * 2;
+            }
+
+            const spikeGeo = new THREE.BufferGeometry();
+            spikeGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+            spikeGeo.setAttribute('color', new THREE.BufferAttribute(spCol, 3));
+            spikeGeo.setAttribute('aSize', new THREE.BufferAttribute(spSize, 1));
+            spikeGeo.setAttribute('aPhase', new THREE.BufferAttribute(spPhase, 1));
+
+            spikeStarMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+                },
+                vertexShader: `
+                    attribute float aSize;
+                    attribute float aPhase;
+                    uniform float uTime;
+                    uniform float uPixelRatio;
+                    varying vec3 vColor;
+                    varying float vTwinkle;
+                    void main() {
+                        vColor = color;
+                        vTwinkle = 0.85 + 0.15 * sin(uTime * 1.8 + aPhase * 6.2831);
+                        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = aSize * uPixelRatio;
+                        gl_Position = projectionMatrix * mvPos;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    varying float vTwinkle;
+                    void main() {
+                        vec2 uv = (gl_PointCoord - 0.5) * 2.0;
+                        float r = length(uv);
+                        if (r > 1.0) discard;
+                        float core = exp(-r * r * 42.0);
+                        float spikeH = exp(-abs(uv.y) * 26.0) * exp(-abs(uv.x) * 3.2);
+                        float spikeV = exp(-abs(uv.x) * 26.0) * exp(-abs(uv.y) * 3.2);
+                        float intensity = core * 1.35 + (spikeH + spikeV) * 0.55;
+                        vec3 col = mix(vColor, vec3(1.0), core * 0.7);
+                        gl_FragColor = vec4(col * intensity * vTwinkle, clamp(intensity, 0.0, 1.0));
+                    }
+                `,
+                vertexColors: true,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            scene.add(new THREE.Points(spikeGeo, spikeStarMat));
         }
 
         // =========================================================================
-        // 3. ГАЛАКТИКА МЛЕЧНЫЙ ПУТЬ (65 000+ МИКРО-ЗВЁЗД + ТЁМНЫЕ ПЫЛЕВЫЕ РУКАВА)
+        // 3. СПИРАЛЬНАЯ ГАЛАКТИКА «МЛЕЧНЫЙ ПУТЬ» (65 000+ ЗВЁЗД И ПЫЛЕВЫЕ РУКАВА)
         // =========================================================================
         function createMilkyWayGalaxy() {
             galaxyGroup = new THREE.Group();
-            galaxyGroup.rotation.x = 0.24;
-            galaxyGroup.rotation.z = -0.15;
+            // Смещаем центр галактики к чёрной дыре Стрелец A* глубоко в межзвёздном пространстве
+            galaxyGroup.position.set(2600, 180, -3100);
+            galaxyGroup.rotation.set(0.24, 0.15, -0.18);
+            scene.add(galaxyGroup);
 
             const starCount = 65000;
-            const arms = 4;
-            const maxRadius = 2500;
-            const spinFactor = 3.5;
-
             const positions = new Float32Array(starCount * 3);
             const colors = new Float32Array(starCount * 3);
             const sizes = new Float32Array(starCount);
 
-            const coreCol = new THREE.Color('#ffeed0');
-            const midCol = new THREE.Color('#8ab8ff');
-            const outerCol = new THREE.Color('#6b52ff');
-            const cyanCol = new THREE.Color('#38bdf8');
+            const coreColor = new THREE.Color('#ffd996');
+            const midColor = new THREE.Color('#9ec5ff');
+            const outerColor = new THREE.Color('#6c7bff');
+            const pinkNebula = new THREE.Color('#d978a8');
+
+            const branches = 4;
+            const maxRadius = 4800;
 
             for (let i = 0; i < starCount; i++) {
-                const isBulge = i < 11000;
-                let x, y, z, t;
+                const isBulge = i < starCount * 0.18;
+                let x, y, z, radiusNorm;
 
                 if (isBulge) {
-                    const r = Math.pow(Math.random(), 1.9) * 340;
+                    const r = Math.pow(Math.random(), 2.2) * 720;
                     const theta = Math.random() * Math.PI * 2;
                     const phi = Math.acos(2 * Math.random() - 1);
-                    x = 460 + r * Math.sin(phi) * Math.cos(theta);
-                    y = 48 + r * 0.38 * Math.cos(phi);
-                    z = -520 + r * Math.sin(phi) * Math.sin(theta);
-                    t = 0.05;
+                    x = r * Math.sin(phi) * Math.cos(theta) * 1.35;
+                    y = r * Math.cos(phi) * 0.42;
+                    z = r * Math.sin(phi) * Math.sin(theta);
+                    radiusNorm = r / maxRadius;
                 } else {
-                    const randPow = Math.pow(Math.random(), 1.35);
-                    const radius = 300 + randPow * (maxRadius - 300);
-                    t = (radius - 300) / (maxRadius - 300);
-                    const armAngle = ((i % arms) / arms) * Math.PI * 2;
-                    const spiralAngle = t * spinFactor * Math.PI;
-                    const spread = (0.22 + t * 0.62) * (Math.random() - 0.5) * 2.0;
-                    const angle = armAngle + spiralAngle + spread;
-                    const thickness = (1 - t * 0.74) * 145;
+                    const r = 220 + Math.pow(Math.random(), 1.25) * (maxRadius - 220);
+                    radiusNorm = r / maxRadius;
+                    const branchAngle = ((i % branches) / branches) * Math.PI * 2;
+                    const spinAngle = r * 0.0011;
+                    const spread = (0.14 + radiusNorm * 0.55) * (Math.random() - 0.5) * r * 0.52;
+                    const angle = branchAngle + spinAngle + (Math.random() - 0.5) * 0.42;
 
-                    x = Math.cos(angle) * radius;
-                    y = (Math.random() - 0.5) * thickness * (Math.random() < 0.72 ? 0.45 : 1.2);
-                    z = Math.sin(angle) * radius;
+                    x = Math.cos(angle) * r + (Math.random() - 0.5) * spread;
+                    z = Math.sin(angle) * r + (Math.random() - 0.5) * spread;
+                    y = (Math.random() - 0.5) * (260 * Math.exp(-radiusNorm * 2.5) + 45);
                 }
 
                 positions[i * 3] = x;
@@ -1126,41 +1448,51 @@
                 positions[i * 3 + 2] = z;
 
                 const c = new THREE.Color();
-                if (t < 0.3) c.copy(coreCol).lerp(midCol, t / 0.3);
-                else c.copy(midCol).lerp(Math.random() > 0.3 ? outerCol : cyanCol, (t - 0.3) / 0.7);
+                if (radiusNorm < 0.25) {
+                    c.copy(coreColor).lerp(midColor, radiusNorm / 0.25);
+                } else {
+                    c.copy(midColor).lerp(outerColor, (radiusNorm - 0.25) / 0.75);
+                }
+                if (Math.random() < 0.06 && radiusNorm > 0.2) {
+                    c.lerp(pinkNebula, 0.55);
+                }
 
-                const dim = isBulge ? (0.45 + Math.random() * 0.65) : (0.25 + Math.random() * 0.65);
+                const dim = 0.25 + Math.pow(Math.random(), 2.1) * 0.72;
                 colors[i * 3] = c.r * dim;
                 colors[i * 3 + 1] = c.g * dim;
                 colors[i * 3 + 2] = c.b * dim;
-                sizes[i] = 1.0 + Math.pow(Math.random(), 4.5) * 3.2;
+
+                sizes[i] = 0.9 + Math.pow(Math.random(), 3.2) * 3.0;
             }
 
-            const starGeo = new THREE.BufferGeometry();
-            starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            starGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-            starGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+            const mwGeo = new THREE.BufferGeometry();
+            mwGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            mwGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            mwGeo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
 
             milkyWayStarMat = new THREE.ShaderMaterial({
-                uniforms: { uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) } },
+                uniforms: {
+                    uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) }
+                },
                 vertexShader: `
                     attribute float aSize;
-                    varying vec3 vColor;
                     uniform float uPixelRatio;
+                    varying vec3 vColor;
                     void main() {
                         vColor = color;
                         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-                        gl_PointSize = clamp(aSize * uPixelRatio * (900.0 / max(-mvPos.z, 120.0)), 1.0, 4.5);
+                        gl_PointSize = clamp(aSize * uPixelRatio * (520.0 / max(-mvPos.z, 80.0)), 1.0, 5.0);
                         gl_Position = projectionMatrix * mvPos;
                     }
                 `,
                 fragmentShader: `
                     varying vec3 vColor;
                     void main() {
-                        float d = length(gl_PointCoord - vec2(0.5));
-                        if (d > 0.5) discard;
-                        float core = exp(-d * d * 36.0);
-                        gl_FragColor = vec4(vColor, core * 0.9);
+                        vec2 uv = gl_PointCoord - 0.5;
+                        float d = length(uv) * 2.0;
+                        if (d > 1.0) discard;
+                        float alpha = exp(-d * d * 6.5) * 0.65;
+                        gl_FragColor = vec4(vColor, alpha);
                     }
                 `,
                 vertexColors: true,
@@ -1168,344 +1500,571 @@
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
             });
-            galaxyGroup.add(new THREE.Points(starGeo, milkyWayStarMat));
+            galaxyGroup.add(new THREE.Points(mwGeo, milkyWayStarMat));
 
-            // Тёмные пылевые рукава
-            const dustCount = 520;
+            // Мягкое объёмное свечение галактического балджа
+            const bulgeTex = createGlowTexture(
+                'rgba(255, 224, 170, 0.26)',
+                'rgba(200, 145, 95, 0.08)',
+                'rgba(40, 55, 110, 0.0)',
+                256
+            );
+            const bulgeSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: bulgeTex,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            }));
+            bulgeSprite.scale.set(1900, 820, 1);
+            galaxyGroup.add(bulgeSprite);
+
+            // Тёмные пылевые рукава вдоль галактической плоскости
+            const dustCount = 3200;
             const dustPos = new Float32Array(dustCount * 3);
             for (let i = 0; i < dustCount; i++) {
-                const t = Math.pow(Math.random(), 1.1);
-                const r = 340 + t * (maxRadius - 550);
-                const armAngle = ((i % arms) / arms) * Math.PI * 2;
-                const angle = armAngle + t * spinFactor * Math.PI - 0.14 + (Math.random() - 0.5) * 0.25;
+                const r = 320 + Math.random() * 3400;
+                const branchAngle = ((i % branches) / branches) * Math.PI * 2 + 0.16;
+                const spinAngle = r * 0.0011;
+                const angle = branchAngle + spinAngle + (Math.random() - 0.5) * 0.25;
                 dustPos[i * 3] = Math.cos(angle) * r;
-                dustPos[i * 3 + 1] = (Math.random() - 0.5) * 32;
+                dustPos[i * 3 + 1] = (Math.random() - 0.5) * 45;
                 dustPos[i * 3 + 2] = Math.sin(angle) * r;
             }
             const dustGeo = new THREE.BufferGeometry();
             dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-            const dustTex = createGlowTexture('rgba(8,5,4,0.65)', 'rgba(12,8,6,0.28)', 'rgba(0,0,0,0)', 128);
-            galaxyGroup.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({
-                size: 210,
+            const dustTex = createGlowTexture('rgba(3, 4, 8, 0.45)', 'rgba(5, 6, 12, 0.18)', 'rgba(0, 0, 0, 0)', 64);
+            const dustMat = new THREE.PointsMaterial({
                 map: dustTex,
+                size: 110,
                 transparent: true,
-                opacity: 0.72,
-                depthWrite: false,
-                blending: THREE.NormalBlending
-            })));
-
-            // Деликатные туманности H-II
-            const nebCount = 650;
-            const nebPos = new Float32Array(nebCount * 3);
-            const nebCol = new Float32Array(nebCount * 3);
-            for (let i = 0; i < nebCount; i++) {
-                const t = Math.pow(Math.random(), 1.15);
-                const r = 380 + t * (maxRadius - 550);
-                const armAngle = ((i % arms) / arms) * Math.PI * 2;
-                const angle = armAngle + t * spinFactor * Math.PI + (Math.random() - 0.5) * 0.42;
-                nebPos[i * 3] = Math.cos(angle) * r;
-                nebPos[i * 3 + 1] = (Math.random() - 0.5) * 55;
-                nebPos[i * 3 + 2] = Math.sin(angle) * r;
-
-                const nc = new THREE.Color();
-                const pick = Math.random();
-                if (pick < 0.35) nc.set('#d946ef');
-                else if (pick < 0.7) nc.set('#38bdf8');
-                else nc.set('#6366f1');
-                nebCol[i * 3] = nc.r; nebCol[i * 3 + 1] = nc.g; nebCol[i * 3 + 2] = nc.b;
-            }
-            const nebGeo = new THREE.BufferGeometry();
-            nebGeo.setAttribute('position', new THREE.BufferAttribute(nebPos, 3));
-            nebGeo.setAttribute('color', new THREE.BufferAttribute(nebCol, 3));
-            const nebTex = createGlowTexture('rgba(255,255,255,0.12)', 'rgba(180,200,255,0.04)', 'rgba(0,0,0,0)', 128);
-            galaxyGroup.add(new THREE.Points(nebGeo, new THREE.PointsMaterial({
-                size: 230,
-                map: nebTex,
-                vertexColors: true,
-                transparent: true,
-                opacity: 0.28,
-                depthWrite: false,
-                blending: THREE.AdditiveBlending
-            })));
-
-            scene.add(galaxyGroup);
+                opacity: 0.45,
+                depthWrite: false
+            });
+            galaxyGroup.add(new THREE.Points(dustGeo, dustMat));
         }
 
         // =========================================================================
-        // 4. СОЛНЦЕ: ФОТОСФЕРА + ОБЪЁМНЫЕ ЛУЧИ + 2 800 НИТЕЙ СОЛНЕЧНОГО ВЕТРА
+        // 3B. СОЗВЕЗДИЯ НА НЕБЕСНОЙ СФЕРЕ (РЕАЛЬНЫЕ ФИГУРЫ + ЗВЁЗДЫ + ПОДПИСИ)
+        // =========================================================================
+        function createConstellations() {
+            constellationGroup = new THREE.Group();
+            scene.add(constellationGroup);
+
+            const R = 21000;
+            const raDecToVec = (raHours, decDeg) => {
+                const ra = (raHours / 24) * Math.PI * 2;
+                const dec = THREE.MathUtils.degToRad(decDeg);
+                return new THREE.Vector3(
+                    R * Math.cos(dec) * Math.cos(ra),
+                    R * Math.sin(dec),
+                    R * Math.cos(dec) * Math.sin(ra)
+                );
+            };
+
+            const CONSTELLATIONS = [
+                {
+                    name: 'Большая Медведица',
+                    stars: [
+                        [11.06, 61.75], [11.03, 56.38], [11.90, 53.69], [12.26, 57.03],
+                        [12.90, 55.96], [13.40, 54.93], [13.79, 49.31]
+                    ],
+                    edges: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]]
+                },
+                {
+                    name: 'Орион',
+                    stars: [
+                        [5.92, 7.41], [5.42, 6.35], [5.53, -0.30], [5.60, -1.20],
+                        [5.68, -1.94], [5.24, -8.20], [5.80, -9.67]
+                    ],
+                    edges: [[0,1],[0,4],[1,2],[2,3],[3,4],[2,5],[4,6],[5,6]]
+                },
+                {
+                    name: 'Кассиопея',
+                    stars: [
+                        [0.15, 59.15], [0.68, 56.54], [0.95, 60.72], [1.43, 60.24], [1.91, 63.67]
+                    ],
+                    edges: [[0,1],[1,2],[2,3],[3,4]]
+                },
+                {
+                    name: 'Лебедь',
+                    stars: [
+                        [20.69, 45.28], [20.37, 40.26], [19.51, 27.96], [20.77, 33.97], [19.75, 45.13]
+                    ],
+                    edges: [[0,1],[1,2],[3,1],[1,4]]
+                },
+                {
+                    name: 'Скорпион',
+                    stars: [
+                        [16.09, -19.81], [16.00, -22.62], [16.49, -26.43], [16.84, -34.29],
+                        [17.20, -43.24], [17.62, -42.99], [17.56, -37.10]
+                    ],
+                    edges: [[0,2],[1,2],[2,3],[3,4],[4,5],[5,6]]
+                },
+                {
+                    name: 'Малая Медведица',
+                    stars: [
+                        [2.53, 89.26], [17.54, 86.59], [16.77, 82.04], [15.73, 77.79],
+                        [14.85, 74.16], [15.35, 71.83], [16.29, 75.75]
+                    ],
+                    edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]
+                }
+            ];
+
+            const linePts = [];
+            const starPts = [];
+
+            CONSTELLATIONS.forEach(c => {
+                const vecs = c.stars.map(([ra, dec]) => raDecToVec(ra, dec));
+                const center = new THREE.Vector3();
+                vecs.forEach(v => {
+                    starPts.push(v.x, v.y, v.z);
+                    center.add(v);
+                });
+                center.divideScalar(vecs.length);
+
+                c.edges.forEach(([a, b]) => {
+                    linePts.push(vecs[a], vecs[b]);
+                });
+
+                const el = document.createElement('div');
+                el.className = 'constellation-label';
+                el.textContent = c.name;
+                document.getElementById('labels-container').appendChild(el);
+                constellationLabels.push({ el, pos: center });
+            });
+
+            const lineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
+            const lineMat = new THREE.LineBasicMaterial({
+                color: 0x38bdf8,
+                transparent: true,
+                opacity: 0.18
+            });
+            constellationGroup.add(new THREE.LineSegments(lineGeo, lineMat));
+
+            const stGeo = new THREE.BufferGeometry();
+            stGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
+            const stTex = createGlowTexture('rgba(255,255,255,1)', 'rgba(125,211,252,0.75)', 'rgba(56,189,248,0)', 64);
+            const stMat = new THREE.PointsMaterial({
+                map: stTex,
+                size: 420,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            constellationGroup.add(new THREE.Points(stGeo, stMat));
+        }
+
+        // =========================================================================
+        // 3C. ДРУГИЕ ГАЛАКТИКИ (АНДРОМЕДА, ВОДОВОРОТ, СОМБРЕРО + ДАЛЁКОЕ ПОЛЕ)
+        // =========================================================================
+        function buildSpiralGalaxyObject(data, config) {
+            const group = new THREE.Group();
+            group.position.copy(data.position);
+            group.rotation.set(config.rx, config.ry, config.rz);
+            scene.add(group);
+
+            const count = config.count;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const sizes = new Float32Array(count);
+
+            const coreCol = new THREE.Color(config.coreColor);
+            const armCol = new THREE.Color(config.armColor);
+            const outerCol = new THREE.Color(config.outerColor);
+
+            for (let i = 0; i < count; i++) {
+                const isBulge = i < count * config.bulgeRatio;
+                let x, y, z, rNorm;
+                if (isBulge) {
+                    const r = Math.pow(Math.random(), 2.1) * config.radius * 0.28;
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    x = r * Math.sin(phi) * Math.cos(theta);
+                    y = r * Math.cos(phi) * config.bulgeHeight;
+                    z = r * Math.sin(phi) * Math.sin(theta);
+                    rNorm = r / config.radius;
+                } else {
+                    const r = config.radius * 0.08 + Math.pow(Math.random(), 1.15) * config.radius * 0.92;
+                    rNorm = r / config.radius;
+                    const branch = ((i % config.branches) / config.branches) * Math.PI * 2;
+                    const spin = rNorm * config.twist;
+                    const scatter = (Math.random() - 0.5) * config.spread * (0.35 + rNorm);
+                    const ang = branch + spin + scatter;
+
+                    x = Math.cos(ang) * r;
+                    z = Math.sin(ang) * r;
+                    y = (Math.random() - 0.5) * config.diskThickness * (1.0 - rNorm * 0.6);
+                }
+
+                positions[i * 3] = x;
+                positions[i * 3 + 1] = y;
+                positions[i * 3 + 2] = z;
+
+                const c = new THREE.Color();
+                if (rNorm < 0.3) c.copy(coreCol).lerp(armCol, rNorm / 0.3);
+                else c.copy(armCol).lerp(outerCol, (rNorm - 0.3) / 0.7);
+                const br = 0.45 + Math.pow(Math.random(), 1.6) * 0.85;
+                colors[i * 3] = c.r * br;
+                colors[i * 3 + 1] = c.g * br;
+                colors[i * 3 + 2] = c.b * br;
+                sizes[i] = 1.4 + Math.pow(Math.random(), 2.6) * 3.8;
+            }
+
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+
+            const mat = new THREE.ShaderMaterial({
+                uniforms: { uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) } },
+                vertexShader: `
+                    attribute float aSize;
+                    uniform float uPixelRatio;
+                    varying vec3 vColor;
+                    void main() {
+                        vColor = color;
+                        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+                        gl_PointSize = clamp(aSize * uPixelRatio * (680.0 / max(-mvPos.z, 90.0)), 1.2, 6.0);
+                        gl_Position = projectionMatrix * mvPos;
+                    }
+                `,
+                fragmentShader: `
+                    varying vec3 vColor;
+                    void main() {
+                        vec2 uv = gl_PointCoord - 0.5;
+                        float d = length(uv) * 2.0;
+                        if (d > 1.0) discard;
+                        gl_FragColor = vec4(vColor, exp(-d * d * 5.2) * 0.88);
+                    }
+                `,
+                vertexColors: true,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            group.add(new THREE.Points(geo, mat));
+
+            // Яркое ядро галактики
+            const coreSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createGlowTexture('rgba(255,244,218,0.85)', config.glowMid, 'rgba(0,0,0,0)', 256),
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            }));
+            coreSprite.scale.set(config.radius * 0.9, config.radius * 0.55, 1);
+            group.add(coreSprite);
+
+            // Тёмный пылевой пояс для галактики Сомбреро
+            if (config.dustRing) {
+                const dRing = new THREE.Mesh(
+                    new THREE.RingGeometry(config.radius * 0.45, config.radius * 0.98, 96),
+                    new THREE.MeshBasicMaterial({
+                        color: 0x050304,
+                        transparent: true,
+                        opacity: 0.72,
+                        side: THREE.DoubleSide,
+                        depthWrite: false
+                    })
+                );
+                dRing.rotation.x = Math.PI / 2;
+                group.add(dRing);
+            }
+
+            // Галактика-компаньон NGC 5195 для Водоворота (M51)
+            if (config.hasCompanion) {
+                const compSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: createGlowTexture('rgba(255,235,195,0.9)', 'rgba(220,165,110,0.28)', 'rgba(0,0,0,0)', 128),
+                    transparent: true,
+                    depthWrite: false,
+                    blending: THREE.AdditiveBlending
+                }));
+                compSprite.position.set(config.radius * 1.18, 8, config.radius * 0.25);
+                compSprite.scale.set(config.radius * 0.55, config.radius * 0.42, 1);
+                group.add(compSprite);
+            }
+
+            // Хитбокс для клика по галактике
+            const hitbox = new THREE.Mesh(
+                new THREE.SphereGeometry(config.radius * 0.55, 16, 16),
+                new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+            );
+            hitbox.userData = { celestialId: data.id };
+            group.add(hitbox);
+            clickableMeshes.push(hitbox);
+
+            const labelEl = createLabelElement(data);
+            const obj = { data, pivot: group, mesh: hitbox, angle: 0, labelEl, moons: [] };
+            celestialObjects.push(obj);
+            labelElements.push(obj);
+            otherGalaxies.push({ group, speed: config.rotSpeed });
+        }
+
+        function createOtherGalaxies() {
+            const andromedaData = CELESTIAL_DATA.find(c => c.id === 'andromeda');
+            buildSpiralGalaxyObject(andromedaData, {
+                count: 22000, radius: 1050, branches: 2, twist: 5.2, spread: 0.52,
+                bulgeRatio: 0.24, bulgeHeight: 0.42, diskThickness: 38,
+                coreColor: '#ffe7b3', armColor: '#93c5fd', outerColor: '#6366f1',
+                glowMid: 'rgba(147, 197, 253, 0.20)',
+                rx: 0.62, ry: -0.35, rz: 0.25, rotSpeed: 0.0045
+            });
+
+            const whirlpoolData = CELESTIAL_DATA.find(c => c.id === 'whirlpool');
+            buildSpiralGalaxyObject(whirlpoolData, {
+                count: 16000, radius: 760, branches: 2, twist: 6.8, spread: 0.36,
+                bulgeRatio: 0.18, bulgeHeight: 0.45, diskThickness: 30,
+                coreColor: '#fef08a', armColor: '#c4b5fd', outerColor: '#ec4899',
+                glowMid: 'rgba(196, 181, 253, 0.20)',
+                rx: 0.18, ry: 0.4, rz: -0.15, rotSpeed: -0.0055,
+                hasCompanion: true
+            });
+
+            const sombreroData = CELESTIAL_DATA.find(c => c.id === 'sombrero');
+            buildSpiralGalaxyObject(sombreroData, {
+                count: 14000, radius: 680, branches: 4, twist: 4.5, spread: 0.65,
+                bulgeRatio: 0.42, bulgeHeight: 0.68, diskThickness: 18,
+                coreColor: '#ffffff', armColor: '#fde68a', outerColor: '#d97706',
+                glowMid: 'rgba(251, 191, 36, 0.22)',
+                rx: 0.16, ry: 0.2, rz: 0.08, rotSpeed: 0.004,
+                dustRing: true
+            });
+
+            // Далёкое поле Хаббла: 65 мини-галактик в глубине Вселенной
+            const bgTexA = createGlowTexture('rgba(255,240,210,0.75)', 'rgba(130,170,255,0.22)', 'rgba(0,0,0,0)', 64);
+            const bgTexB = createGlowTexture('rgba(255,220,245,0.7)', 'rgba(180,110,235,0.2)', 'rgba(0,0,0,0)', 64);
+            for (let i = 0; i < 65; i++) {
+                const r = 20000 + Math.random() * 22000;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: i % 2 === 0 ? bgTexA : bgTexB,
+                    transparent: true,
+                    opacity: 0.28 + Math.random() * 0.34,
+                    depthWrite: false,
+                    blending: THREE.AdditiveBlending
+                }));
+                sp.position.set(
+                    r * Math.sin(phi) * Math.cos(theta),
+                    r * Math.cos(phi),
+                    r * Math.sin(phi) * Math.sin(theta)
+                );
+                const s = 220 + Math.random() * 520;
+                sp.scale.set(s, s * (0.28 + Math.random() * 0.45), 1);
+                sp.material.rotation = Math.random() * Math.PI;
+                scene.add(sp);
+            }
+        }
+
+        // =========================================================================
+        // 4. СОЛНЦЕ: ФОТОСФЕРА + РЕАЛИСТИЧНАЯ КОРОНА/СТРИМЕРЫ + СОЛНЕЧНЫЙ ВЕТЕР
         // =========================================================================
         function createSunMesh(data) {
-            const sunGroup = new THREE.Group();
+            const group = new THREE.Group();
+            const R = data.radius;
 
-            // 1. Фотореалистичная сфера Солнца с грануляцией, пятнами и потемнением к краю
+            // 1. Кипящая фотосфера Солнца (грануляция, пятна, потемнение к краю)
             sunShaderMat = new THREE.ShaderMaterial({
-                uniforms: { uTime: { value: 0 } },
+                uniforms: {
+                    uTime: { value: 0 }
+                },
                 vertexShader: `
                     varying vec3 vNormal;
-                    varying vec3 vPos;
-                    varying vec3 vViewDir;
+                    varying vec3 vWorldPos;
+                    varying vec3 vLocalPos;
                     void main() {
-                        vPos = position;
-                        vNormal = normalize(normalMatrix * normal);
-                        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-                        vViewDir = normalize(-mvPos.xyz);
-                        gl_Position = projectionMatrix * mvPos;
+                        vLocalPos = normalize(position);
+                        vec4 wp = modelMatrix * vec4(position, 1.0);
+                        vWorldPos = wp.xyz;
+                        vNormal = normalize(mat3(modelMatrix) * normal);
+                        gl_Position = projectionMatrix * viewMatrix * wp;
                     }
                 `,
                 fragmentShader: `
                     uniform float uTime;
                     varying vec3 vNormal;
-                    varying vec3 vPos;
-                    varying vec3 vViewDir;
+                    varying vec3 vWorldPos;
+                    varying vec3 vLocalPos;
 
-                    float hash(vec3 p) {
-                        p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+                    float hash3(vec3 p) {
+                        p = fract(p * 0.3183099 + 0.1);
                         p *= 17.0;
                         return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
                     }
-                    float noise(vec3 x) {
+
+                    float noise3(vec3 x) {
                         vec3 i = floor(x);
                         vec3 f = fract(x);
                         f = f * f * (3.0 - 2.0 * f);
                         return mix(
-                            mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
-                                mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
-                            mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
-                                mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z);
+                            mix(mix(hash3(i + vec3(0,0,0)), hash3(i + vec3(1,0,0)), f.x),
+                                mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+                            mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x),
+                                mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y),
+                            f.z
+                        );
                     }
-                    float fbm(vec3 p) {
+
+                    float fbm3(vec3 p) {
                         float v = 0.0, a = 0.5;
-                        for (int i = 0; i < 6; i++) {
-                            v += a * noise(p);
-                            p = p * 2.15 + vec3(0.11, -0.09, 0.14);
+                        for (int i = 0; i < 5; i++) {
+                            v += a * noise3(p);
+                            p = p * 2.05 + vec3(0.13, 0.27, 0.19);
                             a *= 0.5;
                         }
                         return v;
                     }
 
                     void main() {
-                        vec3 p = normalize(vPos) * 7.5;
-                        float gran = fbm(p + vec3(uTime * 0.09, -uTime * 0.06, uTime * 0.04));
-                        float fine = fbm(p * 3.2 - vec3(uTime * 0.18, uTime * 0.12, -uTime * 0.09));
-                        float plasma = gran * 0.6 + fine * 0.4;
+                        vec3 N = normalize(vNormal);
+                        vec3 V = normalize(cameraPosition - vWorldPos);
+                        float ndv = clamp(dot(N, V), 0.0, 1.0);
 
-                        float spotNoise = fbm(normalize(vPos) * 3.2 + vec3(0.0, uTime * 0.015, 0.0));
-                        float umbra = smoothstep(0.24, 0.34, spotNoise);
+                        vec3 p = vLocalPos * 5.2;
+                        float warp = fbm3(p + vec3(uTime * 0.07, -uTime * 0.05, uTime * 0.06));
+                        float gran = fbm3(p * 2.4 + vec3(warp * 1.9, uTime * 0.11, -warp * 1.5));
+                        float spots = fbm3(vLocalPos * 3.1 + vec3(0.0, uTime * 0.025, 0.0));
 
-                        vec3 darkSpot = vec3(0.22, 0.04, 0.01);
-                        vec3 deepOrange = vec3(1.15, 0.38, 0.04);
-                        vec3 gold = vec3(1.65, 1.15, 0.38);
-                        vec3 whiteHot = vec3(2.2, 2.05, 1.55);
+                        // Тёмные солнечные пятна
+                        float sunspot = smoothstep(0.29, 0.21, spots) * 0.72;
 
-                        vec3 col = mix(deepOrange, gold, smoothstep(0.32, 0.65, plasma));
-                        col = mix(col, whiteHot, smoothstep(0.65, 0.9, plasma));
-                        col = mix(darkSpot, col, umbra);
+                        // Физическое потемнение диска к краю (Limb Darkening)
+                        float limb = pow(ndv, 0.52);
+                        float rimFlare = pow(1.0 - ndv, 3.2);
 
-                        float ndv = max(dot(normalize(vNormal), normalize(vViewDir)), 0.0);
-                        float limb = pow(ndv, 0.48);
-                        vec3 edgeTint = mix(vec3(1.1, 0.28, 0.04), vec3(1.0, 1.0, 1.0), limb);
-                        col *= edgeTint * (0.58 + 0.52 * limb);
+                        vec3 deepOrange = vec3(1.15, 0.24, 0.02);
+                        vec3 brightGold = vec3(2.15, 1.15, 0.22);
+                        vec3 hotWhite   = vec3(2.85, 2.55, 1.85);
+
+                        float heat = clamp(gran * 1.25 - sunspot, 0.0, 1.0);
+                        vec3 col = mix(deepOrange, brightGold, smoothstep(0.18, 0.68, heat));
+                        col = mix(col, hotWhite, smoothstep(0.66, 0.96, heat));
+
+                        col *= (0.42 + 0.72 * limb);
+                        col += vec3(1.85, 0.55, 0.12) * rimFlare * 0.85;
 
                         gl_FragColor = vec4(col, 1.0);
                     }
                 `
             });
 
-            const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 64, 64), sunShaderMat);
-            sunMesh.userData = { celestialId: data.id };
-            sunGroup.add(sunMesh);
-            clickableMeshes.push(sunMesh);
+            const mesh = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 64), sunShaderMat);
+            mesh.userData = { celestialId: data.id };
+            group.add(mesh);
+            clickableMeshes.push(mesh);
 
-            // 2. Объёмные радиальные солнечные лучи (корональные стримеры)
+            // 2. Реалистичные корональные лучи (стримеры и полярные плюмы, всегда обращены к камере)
             sunRaysMat = new THREE.ShaderMaterial({
                 uniforms: { uTime: { value: 0 } },
                 vertexShader: `
                     varying vec2 vUv;
                     void main() {
                         vUv = uv;
-                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                        vec4 mvCenter = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+                        mvCenter.xy += position.xy;
+                        gl_Position = projectionMatrix * mvCenter;
                     }
                 `,
                 fragmentShader: `
                     uniform float uTime;
                     varying vec2 vUv;
 
-                    float hash(float n) { return fract(sin(n) * 43758.5453123); }
-                    float noise1D(float x) {
-                        float i = floor(x), f = fract(x);
+                    float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+                    float noise2(vec2 p) {
+                        vec2 i = floor(p), f = fract(p);
                         f = f * f * (3.0 - 2.0 * f);
-                        return mix(hash(i), hash(i + 1.0), f);
+                        return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), f.x),
+                                   mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), f.x), f.y);
                     }
 
                     void main() {
                         vec2 p = (vUv - 0.5) * 2.0;
                         float r = length(p);
-                        if (r > 1.0 || r < 0.14) discard;
+                        if (r > 1.0 || r < 0.15) discard;
 
                         float ang = atan(p.y, p.x);
+                        // Бесшовный 2D-шум по кругу для мягких корональных стримеров
+                        vec2 dir = vec2(cos(ang), sin(ang));
+                        float s1 = noise2(dir * 3.8 + vec2(r * 1.4 - uTime * 0.16, uTime * 0.07));
+                        float s2 = noise2(dir * 9.5 + vec2(r * 2.6 - uTime * 0.28, -uTime * 0.09));
+                        float s3 = noise2(dir * 20.0 + vec2(r * 4.0 - uTime * 0.42, 0.0));
 
-                        float r1 = noise1D(ang * 22.0 + uTime * 0.25);
-                        float r2 = noise1D(ang * 58.0 - uTime * 0.42);
-                        float r3 = noise1D(ang * 115.0 + uTime * 0.18);
+                        float streamers = pow(s1 * 0.5 + s2 * 0.32 + s3 * 0.18, 1.85);
+                        float innerCorona = exp(-max(r - 0.22, 0.0) * 6.8) * 1.15;
+                        float outerRays = exp(-max(r - 0.22, 0.0) * 3.1) * streamers * 1.35;
+                        float mask = smoothstep(0.18, 0.25, r) * smoothstep(1.0, 0.62, r);
 
-                        float majorRays = pow(r1 * 0.6 + r2 * 0.4, 3.2);
-                        float fineFibers = pow(r2 * 0.5 + r3 * 0.5, 4.5);
-                        float streamers = majorRays * 1.15 + fineFibers * 0.85;
-
-                        float radialFade = exp(-(r - 0.18) * 3.8) * smoothstep(1.0, 0.22, r);
-                        float innerCorona = exp(-(r - 0.18) * 14.0) * 0.65;
-
-                        float intensity = innerCorona + streamers * radialFade * 1.45;
-                        vec3 col = mix(vec3(1.5, 0.48, 0.08), vec3(2.2, 1.85, 1.1), clamp(innerCorona + streamers * 0.5, 0.0, 1.0));
-
-                        gl_FragColor = vec4(col * intensity, clamp(intensity, 0.0, 1.0));
+                        float intensity = (innerCorona + outerRays) * mask;
+                        vec3 col = mix(vec3(1.15, 0.42, 0.08), vec3(2.2, 1.65, 0.95), exp(-r * 2.6));
+                        gl_FragColor = vec4(col * intensity, clamp(intensity * 0.82, 0.0, 1.0));
                     }
                 `,
                 transparent: true,
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
             });
+            const raysPlane = new THREE.Mesh(new THREE.PlaneGeometry(R * 8.4, R * 8.4), sunRaysMat);
+            group.add(raysPlane);
 
-            const raysSprite = new THREE.Sprite(sunRaysMat);
-            raysSprite.scale.set(data.radius * 7.8, data.radius * 7.8, 1);
-            sunGroup.add(raysSprite);
-
-            // 3. Тонкий анаморфный блик
+            // 3. Тонкий анаморфный солнечный блик
             sunFlareMat = new THREE.ShaderMaterial({
                 uniforms: { uTime: { value: 0 } },
                 vertexShader: `
                     varying vec2 vUv;
-                    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+                    void main() {
+                        vUv = uv;
+                        vec4 mvCenter = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+                        mvCenter.xy += position.xy;
+                        gl_Position = projectionMatrix * mvCenter;
+                    }
                 `,
                 fragmentShader: `
                     uniform float uTime;
                     varying vec2 vUv;
                     void main() {
                         vec2 p = (vUv - 0.5) * 2.0;
-                        float streak = exp(-abs(p.y) * 65.0) * exp(-abs(p.x) * 2.4);
-                        float shimmer = 0.88 + 0.12 * sin(uTime * 1.5);
-                        vec3 col = mix(vec3(1.2, 0.65, 0.25), vec3(1.8, 1.65, 1.35), exp(-abs(p.x) * 6.0));
-                        gl_FragColor = vec4(col * streak * shimmer * 0.65, streak * 0.65);
+                        float horiz = exp(-abs(p.y) * 42.0) * exp(-abs(p.x) * 2.2);
+                        float diag1 = exp(-abs(p.y * 0.85 - p.x * 0.5) * 36.0) * exp(-length(p) * 3.8) * 0.35;
+                        float diag2 = exp(-abs(p.y * 0.85 + p.x * 0.5) * 36.0) * exp(-length(p) * 3.8) * 0.35;
+                        float pulse = 0.92 + 0.08 * sin(uTime * 2.1);
+                        float a = (horiz * 0.55 + diag1 + diag2) * pulse;
+                        gl_FragColor = vec4(vec3(1.8, 1.3, 0.75) * a, clamp(a, 0.0, 1.0));
                     }
                 `,
                 transparent: true,
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
             });
-            const flareSprite = new THREE.Sprite(sunFlareMat);
-            flareSprite.scale.set(data.radius * 10.5, data.radius * 2.2, 1);
-            sunGroup.add(flareSprite);
+            const flarePlane = new THREE.Mesh(new THREE.PlaneGeometry(R * 11.5, R * 5.0), sunFlareMat);
+            group.add(flarePlane);
 
-            // 4. 2 800+ тонких вытянутых нитей солнечного ветра (LineSegments)
-            const streakCount = 2800;
-            const vertCount = streakCount * 2;
-            const sPos = new Float32Array(vertCount * 3);
-            const sDir = new Float32Array(vertCount * 3);
-            const sSeed = new Float32Array(vertCount);
-            const sSpeed = new Float32Array(vertCount);
-            const sEnd = new Float32Array(vertCount);
-
-            for (let i = 0; i < streakCount; i++) {
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-                const dx = Math.sin(phi) * Math.cos(theta);
-                const dy = Math.cos(phi);
-                const dz = Math.sin(phi) * Math.sin(theta);
-                const seed = Math.random();
-                const spd = 0.35 + Math.random() * 0.85;
-
-                for (let v = 0; v < 2; v++) {
-                    const idx = i * 2 + v;
-                    sDir[idx * 3] = dx;
-                    sDir[idx * 3 + 1] = dy;
-                    sDir[idx * 3 + 2] = dz;
-                    sSeed[idx] = seed;
-                    sSpeed[idx] = spd;
-                    sEnd[idx] = v === 0 ? 1.0 : 0.0;
-                }
-            }
-
-            const windGeo = new THREE.BufferGeometry();
-            windGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
-            windGeo.setAttribute('aDir', new THREE.BufferAttribute(sDir, 3));
-            windGeo.setAttribute('aSeed', new THREE.BufferAttribute(sSeed, 1));
-            windGeo.setAttribute('aSpeed', new THREE.BufferAttribute(sSpeed, 1));
-            windGeo.setAttribute('aEnd', new THREE.BufferAttribute(sEnd, 1));
-
-            solarWindStreaksMat = new THREE.ShaderMaterial({
-                uniforms: {
-                    uTime: { value: 0 },
-                    uSunRadius: { value: data.radius }
-                },
-                vertexShader: `
-                    attribute vec3 aDir;
-                    attribute float aSeed;
-                    attribute float aSpeed;
-                    attribute float aEnd;
-                    uniform float uTime;
-                    uniform float uSunRadius;
-                    varying float vLife;
-                    varying float vEnd;
-                    void main() {
-                        float baseLife = fract(aSeed + uTime * 0.22 * aSpeed);
-                        float streakLen = 0.055 + 0.085 * aSpeed;
-                        float life = max(0.0, baseLife - (1.0 - aEnd) * streakLen);
-                        vLife = baseLife;
-                        vEnd = aEnd;
-
-                        float dist = uSunRadius * (1.03 + pow(life, 1.25) * 3.1);
-                        float twist = life * 0.55;
-                        float cs = cos(twist), sn = sin(twist);
-                        vec3 d = vec3(aDir.x * cs - aDir.z * sn, aDir.y, aDir.x * sn + aDir.z * cs);
-                        vec3 pos = d * dist;
-
-                        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-                    }
-                `,
-                fragmentShader: `
-                    varying float vLife;
-                    varying float vEnd;
-                    void main() {
-                        float fade = smoothstep(0.0, 0.12, vLife) * (1.0 - vLife);
-                        float alpha = fade * vEnd * 0.72;
-                        vec3 col = mix(vec3(1.2, 0.35, 0.05), vec3(2.1, 1.75, 1.15), vEnd * (1.0 - vLife * 0.5));
-                        gl_FragColor = vec4(col, alpha);
-                    }
-                `,
-                transparent: true,
-                depthWrite: false,
-                blending: THREE.AdditiveBlending
-            });
-            sunGroup.add(new THREE.LineSegments(windGeo, solarWindStreaksMat));
-
-            // 5. 7 ультра-тонких магнитных протуберанцев
-            for (let f = 0; f < 7; f++) {
-                const lat = (Math.random() - 0.5) * 1.4;
-                const lon = (f / 7) * Math.PI * 2 + Math.random() * 0.4;
-                const dir = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)).normalize();
-                const tangent = new THREE.Vector3(-dir.z, 0.2, dir.x).normalize();
-
-                const p0 = dir.clone().multiplyScalar(data.radius * 0.97).addScaledVector(tangent, -2.2);
-                const p1 = dir.clone().multiplyScalar(data.radius * (1.22 + Math.random() * 0.2));
-                const p2 = dir.clone().multiplyScalar(data.radius * 0.97).addScaledVector(tangent, 2.2);
-
-                const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2);
-                const tubeGeo = new THREE.TubeGeometry(curve, 28, 0.14, 6, false);
+            // 4. Магнитные протуберанцы на поверхности Солнца
+            solarFlareMats = [];
+            for (let i = 0; i < 6; i++) {
+                const arcHeight = R * (0.16 + Math.random() * 0.22);
+                const arcSpan = R * (0.24 + Math.random() * 0.22);
+                const curve = new THREE.CatmullRomCurve3([
+                    new THREE.Vector3(-arcSpan, -0.3, 0),
+                    new THREE.Vector3(-arcSpan * 0.55, arcHeight * 0.85, 0.35),
+                    new THREE.Vector3(0, arcHeight, 0),
+                    new THREE.Vector3(arcSpan * 0.55, arcHeight * 0.85, -0.35),
+                    new THREE.Vector3(arcSpan, -0.3, 0)
+                ]);
+                const tubeGeo = new THREE.TubeGeometry(curve, 32, 0.26, 8, false);
                 const fMat = new THREE.ShaderMaterial({
-                    uniforms: { uTime: { value: 0 }, uPhase: { value: f * 1.3 } },
+                    uniforms: { uTime: { value: 0 }, uSeed: { value: i * 1.7 } },
                     vertexShader: `
                         varying vec2 vUv;
                         void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
                     `,
                     fragmentShader: `
                         uniform float uTime;
-                        uniform float uPhase;
+                        uniform float uSeed;
                         varying vec2 vUv;
                         void main() {
-                            float flow = 0.5 + 0.5 * sin(vUv.x * 16.0 - uTime * 4.2 + uPhase);
-                            float edge = sin(vUv.x * 3.14159);
-                            vec3 col = mix(vec3(1.3, 0.32, 0.05), vec3(2.0, 1.45, 0.55), flow);
-                            gl_FragColor = vec4(col, edge * 0.8);
+                            float flow = 0.65 + 0.35 * sin(vUv.x * 18.0 - uTime * 3.2 + uSeed);
+                            float ends = sin(vUv.x * 3.14159);
+                            vec3 col = mix(vec3(1.4, 0.28, 0.05), vec3(2.4, 1.5, 0.45), flow * ends);
+                            gl_FragColor = vec4(col, ends * 0.72);
                         }
                     `,
                     transparent: true,
@@ -1513,154 +2072,281 @@
                     blending: THREE.AdditiveBlending
                 });
                 solarFlareMats.push(fMat);
-                sunGroup.add(new THREE.Mesh(tubeGeo, fMat));
+
+                const prom = new THREE.Mesh(tubeGeo, fMat);
+                const theta = (i / 6) * Math.PI * 2 + Math.random() * 0.4;
+                const phi = 0.55 + Math.random() * 2.0;
+                const dir = new THREE.Vector3(
+                    Math.sin(phi) * Math.cos(theta),
+                    Math.cos(phi),
+                    Math.sin(phi) * Math.sin(theta)
+                );
+                prom.position.copy(dir).multiplyScalar(R * 0.98);
+                prom.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+                group.add(prom);
             }
 
-            return { group: sunGroup, mesh: sunMesh };
+            // 5. Вытянутые тонкие нити солнечного ветра (3 200 лучевых частиц без «пузырьков»)
+            const streakCount = 3200;
+            const vertCount = streakCount * 2;
+            const swPos = new Float32Array(vertCount * 3);
+            const swDir = new Float32Array(vertCount * 3);
+            const swSeed = new Float32Array(vertCount);
+            const swEnd = new Float32Array(vertCount);
+
+            for (let i = 0; i < streakCount; i++) {
+                const th = Math.random() * Math.PI * 2;
+                const ph = Math.acos(2 * Math.random() - 1);
+                const dx = Math.sin(ph) * Math.cos(th);
+                const dy = Math.cos(ph);
+                const dz = Math.sin(ph) * Math.sin(th);
+                const seed = Math.random();
+
+                for (let v = 0; v < 2; v++) {
+                    const idx = i * 2 + v;
+                    swDir[idx * 3] = dx;
+                    swDir[idx * 3 + 1] = dy;
+                    swDir[idx * 3 + 2] = dz;
+                    swSeed[idx] = seed;
+                    swEnd[idx] = v === 0 ? 1.0 : 0.0;
+                }
+            }
+
+            const swGeo = new THREE.BufferGeometry();
+            swGeo.setAttribute('position', new THREE.BufferAttribute(swPos, 3));
+            swGeo.setAttribute('aDir', new THREE.BufferAttribute(swDir, 3));
+            swGeo.setAttribute('aSeed', new THREE.BufferAttribute(swSeed, 1));
+            swGeo.setAttribute('aEnd', new THREE.BufferAttribute(swEnd, 1));
+
+            solarWindStreaksMat = new THREE.ShaderMaterial({
+                uniforms: { uTime: { value: 0 }, uR: { value: R } },
+                vertexShader: `
+                    attribute vec3 aDir;
+                    attribute float aSeed;
+                    attribute float aEnd;
+                    uniform float uTime;
+                    uniform float uR;
+                    varying float vLife;
+                    varying float vEnd;
+                    void main() {
+                        float baseLife = fract(aSeed + uTime * (0.09 + fract(aSeed * 13.7) * 0.08));
+                        float life = max(0.0, baseLife - (1.0 - aEnd) * 0.055);
+                        vLife = baseLife;
+                        vEnd = aEnd;
+
+                        float rad = uR * (1.05 + pow(life, 1.35) * 4.6);
+                        float spiral = life * 0.55;
+                        float cs = cos(spiral), sn = sin(spiral);
+                        vec3 d = vec3(aDir.x * cs - aDir.z * sn, aDir.y, aDir.x * sn + aDir.z * cs);
+                        vec3 p = d * rad;
+                        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+                    }
+                `,
+                fragmentShader: `
+                    varying float vLife;
+                    varying float vEnd;
+                    void main() {
+                        float fade = sin(vLife * 3.14159) * (1.0 - vLife * 0.55) * vEnd;
+                        vec3 col = mix(vec3(2.2, 1.55, 0.7), vec3(1.15, 0.45, 0.12), vLife);
+                        gl_FragColor = vec4(col, fade * 0.42);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            group.add(new THREE.LineSegments(swGeo, solarWindStreaksMat));
+
+            return { group, mesh };
         }
 
         // =========================================================================
-        // 5. КОЛЬЦА САТУРНА (ШЕЙДЕР С ТЕНЬЮ ПЛАНЕТЫ + 5 000 3D-КАМНЕЙ)
+        // 5. КОЛЬЦА САТУРНА: 100% СОБРАНЫ ИЗ 24 000 ТРЁХМЕРНЫХ АСТЕРОИДОВ И ГЛЫБ
         // =========================================================================
         function buildSaturnRings(saturnMesh, planetRadius) {
             const innerR = planetRadius * 1.24;
-            const outerR = planetRadius * 2.45;
+            const outerR = planetRadius * 2.52;
+            const rockCount = 24000;
 
-            // 1. Полупрозрачный диск колец с детализацией щели Кассини, Энке и тенью Сатурна
-            const ringGeo = new THREE.RingGeometry(innerR, outerR, 160, 4);
-            saturnRingShaderMat = new THREE.ShaderMaterial({
+            // Базовая гранёная 3D-геометрия астероида (20 граней -> чёткие грани вблизи и 60 FPS)
+            const baseGeo = new THREE.IcosahedronGeometry(0.115, 0);
+            const posAttr = baseGeo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+                const vx = posAttr.getX(i);
+                const vy = posAttr.getY(i);
+                const vz = posAttr.getZ(i);
+                const jitter = 0.78 + 0.44 * Math.sin(vx * 29.0 + vy * 19.0 + vz * 17.0);
+                posAttr.setXYZ(i, vx * jitter, vy * jitter * 0.82, vz * jitter);
+            }
+            baseGeo.computeVertexNormals();
+
+            const instGeo = new THREE.InstancedBufferGeometry();
+            instGeo.index = baseGeo.index;
+            instGeo.attributes.position = baseGeo.attributes.position;
+            instGeo.attributes.normal = baseGeo.attributes.normal;
+            instGeo.instanceCount = rockCount;
+
+            const aOrbit = new Float32Array(rockCount * 4); // x: radius, y: startAngle, z: yOffset, w: keplerSpeed
+            const aScale = new Float32Array(rockCount * 3); // x, y, z scale
+            const aSpin  = new Float32Array(rockCount * 3); // x: phase, y: spinSpeed, z: axisMix
+            const aColor = new Float32Array(rockCount * 3); // RGB
+
+            for (let i = 0; i < rockCount; i++) {
+                // Физическое распределение плотности по кольцам C, B, щель Кассини, A, щель Энке, F
+                const bandRoll = Math.random();
+                let t;
+                let baseColor;
+                let sizeBoost = 1.0;
+
+                if (bandRoll < 0.08) {
+                    // Кольцо C (внутреннее, тёмные каменистые обломки)
+                    t = Math.random() * 0.175;
+                    baseColor = [0.56, 0.51, 0.45];
+                    sizeBoost = 0.72;
+                } else if (bandRoll < 0.62) {
+                    // Кольцо B (самое плотное, яркие ледяные глыбы и валуны)
+                    t = 0.175 + Math.random() * 0.39;
+                    const wave = 0.88 + 0.12 * Math.sin(t * 140.0);
+                    baseColor = [0.92 * wave, 0.85 * wave, 0.72 * wave];
+                    sizeBoost = 1.15;
+                } else if (bandRoll < 0.626) {
+                    // Щель Кассини (единичные редкие камни)
+                    t = 0.565 + Math.random() * 0.068;
+                    baseColor = [0.46, 0.42, 0.38];
+                    sizeBoost = 0.55;
+                } else if (bandRoll < 0.96) {
+                    // Кольцо A (с узкой щелью Энке на 0.855)
+                    t = 0.633 + Math.random() * 0.295;
+                    if (Math.abs(t - 0.855) < 0.011) t += 0.025;
+                    const wave = 0.90 + 0.10 * Math.cos(t * 180.0);
+                    baseColor = [0.83 * wave, 0.77 * wave, 0.67 * wave];
+                    sizeBoost = 0.95;
+                } else {
+                    // Тонкое внешнее кольцо F
+                    t = 0.955 + Math.random() * 0.028;
+                    baseColor = [0.90, 0.86, 0.79];
+                    sizeBoost = 0.85;
+                }
+
+                const rad = innerR + t * (outerR - innerR);
+                const ang = Math.random() * Math.PI * 2;
+                const yOff = (Math.random() - 0.5) * (0.14 + 0.16 * Math.pow(Math.random(), 2.0));
+                // Закон Кеплера: чем ближе к Сатурну, тем быстрее орбитальная скорость
+                const keplerSpd = 0.16 * Math.pow(innerR / rad, 1.5);
+
+                aOrbit[i * 4]     = rad;
+                aOrbit[i * 4 + 1] = ang;
+                aOrbit[i * 4 + 2] = yOff;
+                aOrbit[i * 4 + 3] = keplerSpd;
+
+                // Разброс размеров: от мелкой гальки до крупных 3D-глыб
+                const sc = (0.38 + Math.pow(Math.random(), 2.4) * 2.15) * sizeBoost;
+                aScale[i * 3]     = sc * (0.75 + Math.random() * 0.5);
+                aScale[i * 3 + 1] = sc * (0.55 + Math.random() * 0.55);
+                aScale[i * 3 + 2] = sc * (0.75 + Math.random() * 0.5);
+
+                aSpin[i * 3]     = Math.random() * Math.PI * 2;
+                aSpin[i * 3 + 1] = (Math.random() - 0.5) * 1.4;
+                aSpin[i * 3 + 2] = Math.random() * Math.PI;
+
+                const toneVar = 0.82 + Math.random() * 0.34;
+                aColor[i * 3]     = Math.min(1.0, baseColor[0] * toneVar);
+                aColor[i * 3 + 1] = Math.min(1.0, baseColor[1] * toneVar);
+                aColor[i * 3 + 2] = Math.min(1.0, baseColor[2] * toneVar);
+            }
+
+            instGeo.setAttribute('aOrbit', new THREE.InstancedBufferAttribute(aOrbit, 4));
+            instGeo.setAttribute('aScale', new THREE.InstancedBufferAttribute(aScale, 3));
+            instGeo.setAttribute('aSpin',  new THREE.InstancedBufferAttribute(aSpin, 3));
+            instGeo.setAttribute('aColor', new THREE.InstancedBufferAttribute(aColor, 3));
+
+            saturnRocksMat = new THREE.ShaderMaterial({
                 uniforms: {
+                    uTime: { value: 0 },
                     uPlanetCenter: { value: new THREE.Vector3() },
-                    uPlanetRadius: { value: planetRadius },
-                    uInnerR: { value: innerR },
-                    uOuterR: { value: outerR }
+                    uPlanetRadius: { value: planetRadius }
                 },
                 vertexShader: `
+                    attribute vec4 aOrbit;
+                    attribute vec3 aScale;
+                    attribute vec3 aSpin;
+                    attribute vec3 aColor;
+
+                    uniform float uTime;
+
+                    varying vec3 vColor;
+                    varying vec3 vWorldNormal;
                     varying vec3 vWorldPos;
-                    varying float vRadius;
+
+                    mat3 rotY(float a) {
+                        float c = cos(a), s = sin(a);
+                        return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+                    }
+                    mat3 rotX(float a) {
+                        float c = cos(a), s = sin(a);
+                        return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
+                    }
+
                     void main() {
-                        vRadius = length(position.xy);
-                        vec4 wp = modelMatrix * vec4(position, 1.0);
+                        vColor = aColor;
+
+                        // Вращение самого астероида вокруг своей оси
+                        float spinAng = aSpin.x + uTime * aSpin.y;
+                        mat3 rockRot = rotY(spinAng) * rotX(aSpin.z + spinAng * 0.65);
+
+                        vec3 localRock = rockRot * (position * aScale);
+                        vec3 localNorm = rockRot * normal;
+
+                        // Кеплеровское орбитальное движение вокруг Сатурна
+                        float orbitAng = aOrbit.y + uTime * aOrbit.w;
+                        vec3 center = vec3(cos(orbitAng) * aOrbit.x, aOrbit.z, sin(orbitAng) * aOrbit.x);
+                        vec3 finalLocal = center + localRock;
+
+                        vec4 wp = modelMatrix * vec4(finalLocal, 1.0);
                         vWorldPos = wp.xyz;
+                        vWorldNormal = normalize(mat3(modelMatrix) * localNorm);
                         gl_Position = projectionMatrix * viewMatrix * wp;
                     }
                 `,
                 fragmentShader: `
                     uniform vec3 uPlanetCenter;
                     uniform float uPlanetRadius;
-                    uniform float uInnerR;
-                    uniform float uOuterR;
+
+                    varying vec3 vColor;
+                    varying vec3 vWorldNormal;
                     varying vec3 vWorldPos;
-                    varying float vRadius;
 
                     void main() {
-                        float t = (vRadius - uInnerR) / (uOuterR - uInnerR);
-                        if (t < 0.0 || t > 1.0) discard;
+                        vec3 N = normalize(vWorldNormal);
+                        vec3 L = normalize(-vWorldPos); // Солнце в (0,0,0)
+                        vec3 V = normalize(cameraPosition - vWorldPos);
 
-                        // Многослойная структура колец: C -> B -> щель Кассини -> A -> щель Энке -> F
-                        float fineBands = 0.78 + 0.22 * sin(t * 170.0) * cos(t * 62.0);
-                        float density = 0.0;
-                        vec3 col = vec3(0.82, 0.74, 0.58);
-
-                        if (t < 0.18) {
-                            // Кольцо C (тёмное, полупрозрачное)
-                            density = smoothstep(0.0, 0.06, t) * 0.34;
-                            col = vec3(0.55, 0.50, 0.44);
-                        } else if (t < 0.56) {
-                            // Кольцо B (самое плотное и яркое)
-                            density = 0.88 * fineBands;
-                            col = mix(vec3(0.88, 0.80, 0.64), vec3(0.95, 0.88, 0.74), sin(t * 45.0) * 0.5 + 0.5);
-                        } else if (t < 0.635) {
-                            // Щель Кассини
-                            density = 0.04;
-                            col = vec3(0.35, 0.32, 0.28);
-                        } else if (t < 0.92) {
-                            // Кольцо A + узкая щель Энке
-                            float encke = 1.0 - exp(-pow((t - 0.855) * 95.0, 2.0));
-                            density = 0.68 * fineBands * encke;
-                            col = vec3(0.78, 0.72, 0.62);
-                        } else if (t > 0.955 && t < 0.98) {
-                            // Тонкое кольцо F
-                            density = 0.42;
-                            col = vec3(0.85, 0.82, 0.75);
-                        }
-
-                        // Реальная тень Сатурна на кольцах (луч от точки к Солнцу в (0,0,0))
-                        vec3 toSun = normalize(-vWorldPos);
+                        // Реальная цилиндрическая тень Сатурна на каждом отдельном 3D-астероиде
                         vec3 oc = vWorldPos - uPlanetCenter;
-                        float b = dot(oc, toSun);
+                        float b = dot(oc, L);
                         float shadow = 1.0;
                         if (b < 0.0) {
                             float perpDistSq = dot(oc, oc) - b * b;
                             float rSq = uPlanetRadius * uPlanetRadius;
-                            shadow = smoothstep(rSq * 0.92, rSq * 1.08, perpDistSq);
-                            shadow = 0.08 + 0.92 * shadow;
+                            shadow = smoothstep(rSq * 0.90, rSq * 1.08, perpDistSq);
+                            shadow = 0.07 + 0.93 * shadow;
                         }
 
-                        gl_FragColor = vec4(col * shadow, density * 0.92);
+                        // Освещение от Солнца + ледяной блик + мягкое рассеяние внутри кольца
+                        float diff = max(dot(N, L), 0.0);
+                        vec3 H = normalize(L + V);
+                        float iceSpec = pow(max(dot(N, H), 0.0), 18.0) * 0.35;
+                        float scatter = 0.22; // отражённый свет от соседних ледяных глыб
+
+                        vec3 col = vColor * ((scatter + diff * 1.15) * shadow + 0.03) + vec3(1.0, 0.95, 0.88) * iceSpec * shadow;
+                        gl_FragColor = vec4(col, 1.0);
                     }
-                `,
-                side: THREE.DoubleSide,
-                transparent: true,
-                depthWrite: false
+                `
             });
 
-            const ringMesh = new THREE.Mesh(ringGeo, saturnRingShaderMat);
-            ringMesh.rotation.x = Math.PI / 2;
-            saturnMesh.add(ringMesh);
-
-            // 2. 5 000+ ТРЁХМЕРНЫХ КАМНЕЙ И ЛЕДЯНЫХ ГЛЫБ В КОЛЬЦАХ (InstancedMesh)
-            const rockCount = 5000;
-            const rockGeo = new THREE.DodecahedronGeometry(0.11, 0);
-            const posAttr = rockGeo.attributes.position;
-            for (let i = 0; i < posAttr.count; i++) {
-                const vx = posAttr.getX(i);
-                const vy = posAttr.getY(i);
-                const vz = posAttr.getZ(i);
-                const s = 0.8 + 0.4 * Math.sin(vx * 21.0 + vy * 17.0 + vz * 13.0);
-                posAttr.setXYZ(i, vx * s, vy * s * 0.82, vz * s);
-            }
-            rockGeo.computeVertexNormals();
-
-            const rockMat = new THREE.MeshStandardMaterial({
-                color: 0xffffff,
-                roughness: 0.82,
-                metalness: 0.08
-            });
-
-            saturnRocksMesh = new THREE.InstancedMesh(rockGeo, rockMat, rockCount);
-            const dummy = new THREE.Object3D();
-            const color = new THREE.Color();
-
-            for (let i = 0; i < rockCount; i++) {
-                // Распределяем камни по кольцам B и A, избегая щели Кассини
-                let t = Math.random();
-                if (t > 0.56 && t < 0.635) {
-                    t = Math.random() < 0.5 ? 0.22 + Math.random() * 0.32 : 0.65 + Math.random() * 0.26;
-                }
-                const rad = innerR + t * (outerR - innerR);
-                const angle = Math.random() * Math.PI * 2;
-                const yOff = (Math.random() - 0.5) * 0.24;
-
-                dummy.position.set(Math.cos(angle) * rad, yOff, Math.sin(angle) * rad);
-                dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-                const sc = 0.35 + Math.pow(Math.random(), 2.8) * 1.9;
-                dummy.scale.set(sc, sc * (0.65 + Math.random() * 0.55), sc * (0.7 + Math.random() * 0.5));
-                dummy.updateMatrix();
-                saturnRocksMesh.setMatrixAt(i, dummy.matrix);
-
-                // Ледяные глыбы (светлые) и каменные обломки (бежево-серые)
-                const ice = Math.random();
-                if (ice > 0.45) {
-                    color.setRGB(0.84 + Math.random() * 0.14, 0.78 + Math.random() * 0.14, 0.68 + Math.random() * 0.14);
-                } else {
-                    color.setRGB(0.55 + Math.random() * 0.2, 0.50 + Math.random() * 0.18, 0.44 + Math.random() * 0.16);
-                }
-                saturnRocksMesh.setColorAt(i, color);
-            }
-            saturnRocksMesh.instanceMatrix.needsUpdate = true;
-            if (saturnRocksMesh.instanceColor) saturnRocksMesh.instanceColor.needsUpdate = true;
-            saturnMesh.add(saturnRocksMesh);
+            const rocksMesh = new THREE.Mesh(instGeo, saturnRocksMat);
+            rocksMesh.frustumCulled = false;
+            saturnMesh.add(rocksMesh);
         }
 
         // =========================================================================
@@ -1712,10 +2398,10 @@
             solarGroup = new THREE.Group();
             scene.add(solarGroup);
 
-            const moonTex = createPlanetTexture('moon');
+            const moonTexObj = createPlanetTextures('moon');
 
             CELESTIAL_DATA.forEach((data, index) => {
-                if (data.isBlackHole) return;
+                if (data.isBlackHole || data.isGalaxy || data.isDeepObject || data.isComet) return;
 
                 if (data.id === 'sun') {
                     const { group, mesh } = createSunMesh(data);
@@ -1738,7 +2424,7 @@
                 const orbitMat = new THREE.LineBasicMaterial({
                     color: 0x4b6a9b,
                     transparent: true,
-                    opacity: 0.24
+                    opacity: 0.13
                 });
                 const orbitLine = new THREE.Line(orbitGeo, orbitMat);
                 solarGroup.add(orbitLine);
@@ -1754,12 +2440,15 @@
                 const moons = [];
 
                 if (data.id === 'earth') {
-                    const { dayTex, nightTex, cloudTex } = createEarthTextures();
+                    const { dayTex, nightTex, cloudTex, specTex } = createEarthTextures();
                     earthShaderMat = new THREE.ShaderMaterial({
                         uniforms: {
                             uDayTex: { value: dayTex },
                             uNightTex: { value: nightTex },
-                            uSunPos: { value: new THREE.Vector3(0, 0, 0) }
+                            uSpecTex: { value: specTex },
+                            uCloudTex: { value: cloudTex },
+                            uSunPos: { value: new THREE.Vector3(0, 0, 0) },
+                            uCloudOffset: { value: 0 }
                         },
                         vertexShader: `
                             varying vec2 vUv;
@@ -1776,34 +2465,58 @@
                         fragmentShader: `
                             uniform sampler2D uDayTex;
                             uniform sampler2D uNightTex;
+                            uniform sampler2D uSpecTex;
+                            uniform sampler2D uCloudTex;
                             uniform vec3 uSunPos;
+                            uniform float uCloudOffset;
                             varying vec2 vUv;
                             varying vec3 vWorldNormal;
                             varying vec3 vWorldPos;
+
                             void main() {
                                 vec3 N = normalize(vWorldNormal);
                                 vec3 L = normalize(uSunPos - vWorldPos);
-                                float ndl = dot(N, L);
-                                float dayMix = smoothstep(-0.15, 0.22, ndl);
+                                vec3 V = normalize(cameraPosition - vWorldPos);
+
+                                vec2 specData = texture2D(uSpecTex, vUv).rg;
+                                float isOcean = specData.r;
+
+                                // Процедурный рельеф гор из градиента карты высот
+                                float hR = texture2D(uSpecTex, vUv + vec2(0.0018, 0.0)).g;
+                                float hU = texture2D(uSpecTex, vUv + vec2(0.0, 0.0035)).g;
+                                float bumpSlope = ((hR - specData.g) + (hU - specData.g)) * 1.4 * (1.0 - isOcean);
+
+                                float ndl = dot(N, L) + bumpSlope * 0.35;
+                                float dayMix = smoothstep(-0.14, 0.22, ndl);
                                 float diffuse = max(ndl, 0.0);
 
-                                vec3 dayCol = texture2D(uDayTex, vUv).rgb * (0.06 + 1.15 * diffuse);
-                                vec3 nightCol = texture2D(uNightTex, vUv).rgb * 1.45;
+                                // Мягкие тени от облаков на поверхности
+                                vec2 cloudUv = vec2(fract(vUv.x + uCloudOffset), vUv.y);
+                                float cloudShadow = 1.0 - texture2D(uCloudTex, cloudUv).a * 0.36;
+
+                                // Реалистичный солнечный блик на океанах (Blinn-Phong)
+                                vec3 H = normalize(L + V);
+                                float spec = pow(max(dot(N, H), 0.0), 42.0) * isOcean * smoothstep(0.0, 0.25, ndl) * 0.72;
+
+                                vec3 dayCol = texture2D(uDayTex, vUv).rgb * (0.04 + 1.18 * diffuse * cloudShadow)
+                                            + vec3(1.0, 0.96, 0.88) * spec * cloudShadow;
+                                vec3 nightCol = texture2D(uNightTex, vUv).rgb * 1.55;
                                 vec3 col = mix(nightCol, dayCol, dayMix);
                                 gl_FragColor = vec4(col, 1.0);
                             }
                         `
                     });
 
-                    mesh = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 56, 56), earthShaderMat);
+                    mesh = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 64, 64), earthShaderMat);
 
                     // Облака Земли
                     earthCloudsMesh = new THREE.Mesh(
-                        new THREE.SphereGeometry(data.radius * 1.018, 48, 48),
+                        new THREE.SphereGeometry(data.radius * 1.018, 56, 56),
                         new THREE.MeshStandardMaterial({
                             map: cloudTex,
                             transparent: true,
-                            opacity: 0.85,
+                            opacity: 0.86,
+                            roughness: 0.9,
                             depthWrite: false
                         })
                     );
@@ -1850,33 +2563,49 @@
                         depthWrite: false,
                         blending: THREE.AdditiveBlending
                     });
-                    mesh.add(new THREE.Mesh(new THREE.SphereGeometry(data.radius * 1.045, 48, 48), earthAtmoMat));
+                    mesh.add(new THREE.Mesh(new THREE.SphereGeometry(data.radius * 1.045, 56, 56), earthAtmoMat));
 
-                    // Луна
+                    // Луна с кратерами и 3D-рельефом
                     const moonPivot = new THREE.Group();
                     const moonMesh = new THREE.Mesh(
-                        new THREE.SphereGeometry(0.95, 28, 28),
-                        new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.92 })
+                        new THREE.SphereGeometry(0.95, 36, 36),
+                        new THREE.MeshStandardMaterial({
+                            map: moonTexObj.map,
+                            bumpMap: moonTexObj.bumpMap,
+                            bumpScale: 0.12,
+                            roughness: 0.94
+                        })
                     );
                     moonMesh.position.set(7.4, 0.4, 0);
                     moonPivot.add(moonMesh);
                     pivot.add(moonPivot);
                     moons.push({ pivot: moonPivot, speed: 0.045 });
                 } else {
-                    const tex = createPlanetTexture(data.id);
+                    const { map, bumpMap } = createPlanetTextures(data.id);
+                    const bumpScale = (data.id === 'mars') ? 0.18
+                                    : (data.id === 'mercury') ? 0.14
+                                    : (data.id === 'jupiter') ? 0.045
+                                    : (data.id === 'venus') ? 0.04 : 0;
+
                     const mat = new THREE.MeshStandardMaterial({
-                        map: tex,
-                        roughness: (data.id === 'mercury' || data.id === 'mars') ? 0.92 : 0.74,
+                        map: map,
+                        bumpMap: bumpMap,
+                        bumpScale: bumpScale,
+                        roughness: (data.id === 'mercury' || data.id === 'mars') ? 0.93 : 0.72,
                         metalness: 0.04
                     });
-                    mesh = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 52, 52), mat);
+                    mesh = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 64, 64), mat);
+
+                    // Реальное полярное сжатие быстро вращающихся газовых гигантов
+                    if (data.id === 'jupiter') mesh.scale.set(1, 0.94, 1);
+                    if (data.id === 'saturn') mesh.scale.set(1, 0.91, 1);
 
                     if (data.id === 'venus') {
-                        mesh.add(createAtmosphereShell(data.radius * 1.055, '#f5c278', 0.55));
+                        mesh.add(createAtmosphereShell(data.radius * 1.055, '#f5c278', 0.58));
                     } else if (data.id === 'mars') {
-                        mesh.add(createAtmosphereShell(data.radius * 1.04, '#e06c42', 0.38));
+                        mesh.add(createAtmosphereShell(data.radius * 1.04, '#e06c42', 0.42));
                     } else if (data.id === 'jupiter') {
-                        mesh.add(createAtmosphereShell(data.radius * 1.03, '#e3b587', 0.25));
+                        mesh.add(createAtmosphereShell(data.radius * 1.032, '#e3b587', 0.28));
                         // 4 Галилеевых спутника
                         const jMoons = [
                             { r: 0.52, d: 12.2, s: 0.065, c: '#e8c568' },
@@ -1888,7 +2617,7 @@
                             const mp = new THREE.Group();
                             mp.rotation.y = ji * 1.7;
                             const mm = new THREE.Mesh(
-                                new THREE.SphereGeometry(jm.r, 20, 20),
+                                new THREE.SphereGeometry(jm.r, 24, 24),
                                 new THREE.MeshStandardMaterial({ color: jm.c, roughness: 0.88 })
                             );
                             mm.position.set(jm.d, (ji - 1.5) * 0.2, 0);
@@ -1900,9 +2629,9 @@
                         saturnMeshRef = mesh;
                         buildSaturnRings(mesh, data.radius);
                     } else if (data.id === 'uranus') {
-                        mesh.add(createAtmosphereShell(data.radius * 1.045, '#7dd3fc', 0.45));
+                        mesh.add(createAtmosphereShell(data.radius * 1.048, '#7dd3fc', 0.48));
                         const uRing = new THREE.Mesh(
-                            new THREE.RingGeometry(data.radius * 1.45, data.radius * 1.85, 80),
+                            new THREE.RingGeometry(data.radius * 1.45, data.radius * 1.88, 96),
                             new THREE.MeshBasicMaterial({
                                 color: 0x99d6ea,
                                 transparent: true,
@@ -1914,7 +2643,7 @@
                         uRing.rotation.x = Math.PI / 2;
                         mesh.add(uRing);
                     } else if (data.id === 'neptune') {
-                        mesh.add(createAtmosphereShell(data.radius * 1.05, '#3b82f6', 0.55));
+                        mesh.add(createAtmosphereShell(data.radius * 1.052, '#3b82f6', 0.58));
                     }
                 }
 
@@ -1931,33 +2660,45 @@
         }
 
         // =========================================================================
-        // 7. ПОЯС АСТЕРОИДОВ (2 500 3D-КАМНЕЙ МЕЖДУ МАРСОМ И ЮПИТЕРОМ)
+        // 7. ГЛАВНЫЙ ПОЯС АСТЕРОИДОВ МЕЖДУ МАРСОМ И ЮПИТЕРОМ (2 500 3D-КАМНЕЙ)
         // =========================================================================
         function createAsteroidBelt() {
             const count = 2500;
             const geo = new THREE.DodecahedronGeometry(0.32, 0);
+            const posAttr = geo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+                const vx = posAttr.getX(i);
+                const vy = posAttr.getY(i);
+                const vz = posAttr.getZ(i);
+                const s = 0.72 + 0.52 * Math.sin(vx * 19.0 + vy * 13.0 + vz * 11.0);
+                posAttr.setXYZ(i, vx * s, vy * s * 0.85, vz * s);
+            }
+            geo.computeVertexNormals();
+
             const mat = new THREE.MeshStandardMaterial({
-                color: 0x9a928a,
+                color: 0xffffff,
                 roughness: 0.92,
                 metalness: 0.08
             });
+
             asteroidBeltMesh = new THREE.InstancedMesh(geo, mat, count);
             const dummy = new THREE.Object3D();
             const color = new THREE.Color();
 
             for (let i = 0; i < count; i++) {
-                const rad = 94 + Math.random() * 17;
-                const ang = Math.random() * Math.PI * 2;
-                const y = (Math.random() - 0.5) * 4.5;
-                dummy.position.set(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
+                const r = 235 + Math.random() * 50;
+                const angle = Math.random() * Math.PI * 2;
+                const y = (Math.random() - 0.5) * 9.5;
+
+                dummy.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
                 dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-                const s = 0.35 + Math.pow(Math.random(), 2.5) * 1.8;
-                dummy.scale.set(s, s * (0.6 + Math.random() * 0.6), s * (0.7 + Math.random() * 0.5));
+                const sc = 0.3 + Math.pow(Math.random(), 2.6) * 2.1;
+                dummy.scale.set(sc, sc * (0.65 + Math.random() * 0.5), sc * (0.7 + Math.random() * 0.5));
                 dummy.updateMatrix();
                 asteroidBeltMesh.setMatrixAt(i, dummy.matrix);
 
-                const shade = 0.5 + Math.random() * 0.45;
-                color.setRGB(shade * 0.95, shade * 0.88, shade * 0.82);
+                const shade = 0.38 + Math.random() * 0.34;
+                color.setRGB(shade * 1.05, shade * 0.98, shade * 0.90);
                 asteroidBeltMesh.setColorAt(i, color);
             }
             asteroidBeltMesh.instanceMatrix.needsUpdate = true;
@@ -1966,118 +2707,145 @@
         }
 
         // =========================================================================
-        // 8. СВЕРХМАССИВНАЯ ЧЁРНАЯ ДЫРА «СТРЕЛЕЦ A*» (ИНТЕРСТЕЛЛАР-ЛИНЗИРОВАНИЕ)
+        // 7B. КОМЕТА ГАЛЛЕЯ (ЯДРО + КОМА + ИОННЫЙ И ПЫЛЕВОЙ ХВОСТЫ ОТ СОЛНЦА)
         // =========================================================================
-        function createBlackHole() {
-            const data = CELESTIAL_DATA.find(c => c.id === 'blackhole');
-            const R = data.radius;
+        function createComet() {
+            const data = CELESTIAL_DATA.find(c => c.id === 'comet');
+            const pivot = new THREE.Group();
+            solarGroup.add(pivot);
 
-            blackHoleGroup = new THREE.Group();
-            blackHoleGroup.position.copy(data.position);
-            scene.add(blackHoleGroup);
-
-            // 1. Горизонт событий (абсолютно чёрная сфера)
-            const horizonMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(R, 56, 56),
-                new THREE.MeshBasicMaterial({ color: 0x000000 })
+            // Наклонная вытянутая эллиптическая орбита кометы
+            const a = 480, b = 220, cOffset = 340;
+            const orbitPts = [];
+            for (let i = 0; i <= 160; i++) {
+                const t = (i / 160) * Math.PI * 2;
+                const x = Math.cos(t) * a - cOffset;
+                const z = Math.sin(t) * b;
+                const y = Math.sin(t) * 85;
+                orbitPts.push(new THREE.Vector3(x, y, z));
+            }
+            const cOrbit = new THREE.Line(
+                new THREE.BufferGeometry().setFromPoints(orbitPts),
+                new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.13 })
             );
-            horizonMesh.userData = { celestialId: data.id };
-            blackHoleGroup.add(horizonMesh);
-            clickableMeshes.push(horizonMesh);
+            solarGroup.add(cOrbit);
+            orbitLines.push(cOrbit);
 
-            // 2. Тонкое фотонное кольцо вокруг горизонта
-            const photonRing = new THREE.Mesh(
-                new THREE.SphereGeometry(R * 1.04, 48, 48),
-                new THREE.ShaderMaterial({
-                    vertexShader: `
-                        varying vec3 vNormal;
-                        varying vec3 vViewDir;
-                        void main() {
-                            vNormal = normalize(normalMatrix * normal);
-                            vec4 mv = modelViewMatrix * vec4(position, 1.0);
-                            vViewDir = normalize(-mv.xyz);
-                            gl_Position = projectionMatrix * mv;
-                        }
-                    `,
-                    fragmentShader: `
-                        varying vec3 vNormal;
-                        varying vec3 vViewDir;
-                        void main() {
-                            float rim = pow(1.0 - max(dot(vNormal, vViewDir), 0.0), 6.0);
-                            vec3 col = mix(vec3(1.6, 0.55, 0.1), vec3(2.4, 2.2, 1.8), rim);
-                            gl_FragColor = vec4(col, rim * 0.95);
-                        }
-                    `,
-                    transparent: true,
-                    depthWrite: false,
-                    blending: THREE.AdditiveBlending
-                })
+            // Каменно-ледяное ядро кометы
+            const nucleus = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(1.15, 1),
+                new THREE.MeshStandardMaterial({ color: 0xcbe8ff, roughness: 0.85, emissive: 0x1e40af, emissiveIntensity: 0.35 })
             );
-            blackHoleGroup.add(photonRing);
+            nucleus.scale.set(1.3, 0.85, 0.9);
+            nucleus.userData = { celestialId: data.id };
+            pivot.add(nucleus);
+            clickableMeshes.push(nucleus);
 
-            // 3. Релятивистский аккреционный диск с эффектом Доплера
-            bhDiskMat = new THREE.ShaderMaterial({
-                uniforms: { uTime: { value: 0 }, uInnerR: { value: R * 1.28 }, uOuterR: { value: R * 4.4 } },
-                vertexShader: `
-                    varying vec3 vPos;
-                    void main() {
-                        vPos = position;
-                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                    }
-                `,
-                fragmentShader: `
-                    uniform float uTime;
-                    uniform float uInnerR;
-                    uniform float uOuterR;
-                    varying vec3 vPos;
-
-                    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-                    float noise(vec2 p) {
-                        vec2 i = floor(p), f = fract(p);
-                        f = f * f * (3.0 - 2.0 * f);
-                        return mix(mix(hash(i), hash(i + vec2(1,0)), f.x),
-                                   mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
-                    }
-
-                    void main() {
-                        float r = length(vPos.xy);
-                        float t = (r - uInnerR) / (uOuterR - uInnerR);
-                        if (t < 0.0 || t > 1.0) discard;
-
-                        float ang = atan(vPos.y, vPos.x);
-                        float spiral = ang + 6.5 / (t + 0.25) - uTime * 1.4;
-                        float n1 = noise(vec2(t * 14.0, spiral * 3.0));
-                        float n2 = noise(vec2(t * 28.0 - uTime * 0.5, spiral * 6.0));
-                        float filaments = smoothstep(0.25, 0.85, n1 * 0.65 + n2 * 0.35);
-
-                        // Доплеровское усиление яркости с одной стороны диска
-                        float doppler = 0.72 + 0.48 * cos(ang - 0.8);
-
-                        vec3 innerHot = vec3(2.3, 2.05, 1.65);
-                        vec3 midOrange = vec3(1.65, 0.62, 0.14);
-                        vec3 outerRed = vec3(0.75, 0.15, 0.04);
-
-                        vec3 col = mix(innerHot, midOrange, smoothstep(0.0, 0.45, t));
-                        col = mix(col, outerRed, smoothstep(0.45, 1.0, t));
-
-                        float edgeFade = smoothstep(0.0, 0.08, t) * smoothstep(1.0, 0.22, t);
-                        float alpha = edgeFade * (0.35 + 0.65 * filaments);
-
-                        gl_FragColor = vec4(col * doppler * (0.75 + 0.6 * filaments), alpha * 0.92);
-                    }
-                `,
-                side: THREE.DoubleSide,
+            // Светящаяся кома вокруг ядра
+            const coma = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createGlowTexture('rgba(255,255,255,0.95)', 'rgba(125,211,252,0.55)', 'rgba(14,165,233,0)', 128),
                 transparent: true,
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
-            });
-            const diskMesh = new THREE.Mesh(new THREE.RingGeometry(R * 1.28, R * 4.4, 140, 8), bhDiskMat);
-            diskMesh.rotation.x = Math.PI / 2 - 0.22;
-            diskMesh.rotation.y = 0.18;
-            blackHoleGroup.add(diskMesh);
+            }));
+            coma.scale.set(11, 11, 1);
+            pivot.add(coma);
 
-            // 4. Гравитационное линзирование (изогнутый свет обратной стороны диска над и под горизонтом)
-            bhLensingMat = new THREE.ShaderMaterial({
+            // Группа хвостов (динамически поворачивается СТРОГО от Солнца)
+            const tailGroup = new THREE.Group();
+            pivot.add(tailGroup);
+
+            // Голубой ионный хвост (длинный и прямой)
+            const ionGeo = new THREE.ConeGeometry(2.6, 46, 20, 1, true);
+            ionGeo.translate(0, 23, 0);
+            ionGeo.rotateX(Math.PI / 2);
+            const ionMat = new THREE.ShaderMaterial({
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+                `,
+                fragmentShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        float fade = pow(1.0 - vUv.y, 1.8) * smoothstep(0.0, 0.12, vUv.y);
+                        gl_FragColor = vec4(0.35, 0.78, 1.45, fade * 0.42);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending
+            });
+            tailGroup.add(new THREE.Mesh(ionGeo, ionMat));
+
+            // Тёплый пылевой хвост (шире и слегка отклонён)
+            const dustGeo = new THREE.ConeGeometry(4.8, 32, 20, 1, true);
+            dustGeo.translate(0, 16, 0);
+            dustGeo.rotateX(Math.PI / 2);
+            dustGeo.rotateY(0.16);
+            const dustMat = new THREE.ShaderMaterial({
+                vertexShader: `
+                    varying vec2 vUv;
+                    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+                `,
+                fragmentShader: `
+                    varying vec2 vUv;
+                    void main() {
+                        float fade = pow(1.0 - vUv.y, 2.1) * smoothstep(0.0, 0.15, vUv.y);
+                        gl_FragColor = vec4(1.15, 0.92, 0.65, fade * 0.28);
+                    }
+                `,
+                transparent: true,
+                depthWrite: false,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending
+            });
+            tailGroup.add(new THREE.Mesh(dustGeo, dustMat));
+
+            const labelEl = createLabelElement(data);
+            const obj = { data, pivot, mesh: nucleus, angle: 0.9, labelEl, moons: [] };
+            celestialObjects.push(obj);
+            labelElements.push(obj);
+            cometSystem = { obj, pivot, tailGroup, a, b, cOffset };
+        }
+
+        // =========================================================================
+        // 7C. КРАБОВИДНЫЙ ПУЛЬСАР (НЕЙТРОННАЯ ЗВЕЗДА + ВРАЩАЮЩИЕСЯ ЛУЧИ + МАГНИТОСФЕРА)
+        // =========================================================================
+        function createPulsar() {
+            const data = CELESTIAL_DATA.find(c => c.id === 'pulsar');
+            const group = new THREE.Group();
+            group.position.copy(data.position);
+            scene.add(group);
+
+            const spinGroup = new THREE.Group();
+            group.add(spinGroup);
+
+            // Наклонённая магнитная ось (эффект космического маяка!)
+            const magAxis = new THREE.Group();
+            magAxis.rotation.z = 0.58;
+            spinGroup.add(magAxis);
+
+            // Ослепительная нейтронная звезда
+            const core = new THREE.Mesh(
+                new THREE.SphereGeometry(2.6, 32, 32),
+                new THREE.MeshBasicMaterial({ color: 0xe0f7ff })
+            );
+            core.userData = { celestialId: data.id };
+            magAxis.add(core);
+            clickableMeshes.push(core);
+
+            const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createGlowTexture('rgba(255,255,255,1)', 'rgba(56,189,248,0.65)', 'rgba(30,58,138,0)', 128),
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            }));
+            halo.scale.set(28, 28, 1);
+            magAxis.add(halo);
+
+            // Два релятивистских луча из магнитных полюсов
+            const beamMat = new THREE.ShaderMaterial({
                 uniforms: { uTime: { value: 0 } },
                 vertexShader: `
                     varying vec2 vUv;
@@ -2087,95 +2855,387 @@
                     uniform float uTime;
                     varying vec2 vUv;
                     void main() {
-                        vec2 p = (vUv - 0.5) * 2.0;
-                        float r = length(p);
-                        if (r < 0.35 || r > 0.98) discard;
-
-                        float ang = atan(p.y, p.x);
-                        float ringDist = abs(r - 0.43);
-                        float upperArch = exp(-ringDist * 22.0) * (0.55 + 0.45 * abs(sin(ang)));
-                        float fineRipple = 0.8 + 0.2 * sin(ang * 12.0 - uTime * 2.5);
-                        float doppler = 0.78 + 0.32 * cos(ang + 0.4);
-
-                        vec3 col = mix(vec3(1.5, 0.52, 0.12), vec3(2.2, 1.95, 1.55), exp(-ringDist * 45.0));
-                        float alpha = upperArch * fineRipple * 0.78;
-                        gl_FragColor = vec4(col * doppler, clamp(alpha, 0.0, 1.0));
+                        float pulse = 0.85 + 0.15 * sin(vUv.y * 28.0 - uTime * 18.0);
+                        float fade = pow(1.0 - vUv.y, 1.45) * smoothstep(0.0, 0.06, vUv.y);
+                        vec3 col = mix(vec3(0.25, 0.82, 1.8), vec3(1.8, 2.2, 2.5), pow(1.0 - vUv.y, 3.0));
+                        gl_FragColor = vec4(col * pulse, fade * 0.72);
                     }
                 `,
                 transparent: true,
                 depthWrite: false,
+                side: THREE.DoubleSide,
                 blending: THREE.AdditiveBlending
             });
-            const lensingSprite = new THREE.Sprite(bhLensingMat);
-            lensingSprite.scale.set(R * 5.2, R * 5.2, 1);
-            blackHoleGroup.add(lensingSprite);
 
-            // 5. Вытянутые релятивистские потоки плазмы, падающие по спирали (LineSegments)
-            const infCount = 1200;
+            const beamGeoUp = new THREE.ConeGeometry(8.5, 115, 24, 1, true);
+            beamGeoUp.translate(0, 57.5, 0);
+            magAxis.add(new THREE.Mesh(beamGeoUp, beamMat));
+
+            const beamGeoDown = new THREE.ConeGeometry(8.5, 115, 24, 1, true);
+            beamGeoDown.rotateX(Math.PI);
+            beamGeoDown.translate(0, -57.5, 0);
+            magAxis.add(new THREE.Mesh(beamGeoDown, beamMat));
+
+            // Силовые линии дипольного магнитного поля
+            const fieldMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending });
+            for (let i = 0; i < 12; i++) {
+                const az = (i / 12) * Math.PI * 2;
+                const pts = [];
+                const L = 18;
+                for (let j = 0; j <= 36; j++) {
+                    const theta = 0.15 + (j / 36) * (Math.PI - 0.3);
+                    const r = L * Math.sin(theta) * Math.sin(theta);
+                    pts.push(new THREE.Vector3(
+                        r * Math.sin(theta) * Math.cos(az),
+                        r * Math.cos(theta),
+                        r * Math.sin(theta) * Math.sin(az)
+                    ));
+                }
+                magAxis.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), fieldMat));
+            }
+
+            // Оболочка Крабовидной туманности (остаток сверхновой)
+            const remCount = 1400;
+            const remPos = new Float32Array(remCount * 3);
+            const remCol = new Float32Array(remCount * 3);
+            for (let i = 0; i < remCount; i++) {
+                const r = 24 + Math.random() * 34;
+                const th = Math.random() * Math.PI * 2;
+                const ph = Math.acos(2 * Math.random() - 1);
+                remPos[i * 3] = r * Math.sin(ph) * Math.cos(th) * 1.25;
+                remPos[i * 3 + 1] = r * Math.cos(ph);
+                remPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+                const c = Math.random() < 0.55 ? new THREE.Color('#38bdf8') : new THREE.Color('#f472b6');
+                remCol[i * 3] = c.r; remCol[i * 3 + 1] = c.g; remCol[i * 3 + 2] = c.b;
+            }
+            const remGeo = new THREE.BufferGeometry();
+            remGeo.setAttribute('position', new THREE.BufferAttribute(remPos, 3));
+            remGeo.setAttribute('color', new THREE.BufferAttribute(remCol, 3));
+            const remTex = createGlowTexture('rgba(255,255,255,0.45)', 'rgba(180,220,255,0.12)', 'rgba(0,0,0,0)', 64);
+            group.add(new THREE.Points(remGeo, new THREE.PointsMaterial({
+                map: remTex, size: 12, vertexColors: true, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending
+            })));
+
+            const labelEl = createLabelElement(data);
+            const obj = { data, pivot: group, mesh: core, angle: 0, labelEl, moons: [] };
+            celestialObjects.push(obj);
+            labelElements.push(obj);
+            pulsarSystem = { group, spinGroup, beamMat };
+        }
+
+        // =========================================================================
+        // 7D. ТУМАННОСТЬ ОРИОНА (ОБЪЁМНЫЕ ЗВЁЗДНЫЕ ЯСЛИ)
+        // =========================================================================
+        function createOrionNebula() {
+            const data = CELESTIAL_DATA.find(c => c.id === 'nebula');
+            nebulaGroup = new THREE.Group();
+            nebulaGroup.position.copy(data.position);
+            scene.add(nebulaGroup);
+
+            const cloudTex = createGlowTexture('rgba(255,255,255,0.55)', 'rgba(210,160,255,0.18)', 'rgba(0,0,0,0)', 128);
+            const palette = ['#ec4899', '#a855f7', '#38bdf8', '#f59e0b', '#c084fc'];
+
+            const pCount = 2600;
+            const pPos = new Float32Array(pCount * 3);
+            const pCol = new Float32Array(pCount * 3);
+            for (let i = 0; i < pCount; i++) {
+                const r = Math.pow(Math.random(), 0.7) * 68;
+                const th = Math.random() * Math.PI * 2;
+                const ph = Math.acos(2 * Math.random() - 1);
+                const swirl = r * 0.04;
+                pPos[i * 3] = r * Math.sin(ph) * Math.cos(th + swirl) * 1.3;
+                pPos[i * 3 + 1] = r * Math.cos(ph) * 0.85;
+                pPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th + swirl);
+
+                const c = new THREE.Color(palette[Math.floor(Math.random() * palette.length)]);
+                const fade = 1.0 - (r / 75) * 0.55;
+                pCol[i * 3] = c.r * fade;
+                pCol[i * 3 + 1] = c.g * fade;
+                pCol[i * 3 + 2] = c.b * fade;
+            }
+            const nGeo = new THREE.BufferGeometry();
+            nGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+            nGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+            nebulaGroup.add(new THREE.Points(nGeo, new THREE.PointsMaterial({
+                map: cloudTex, size: 28, vertexColors: true, transparent: true, opacity: 0.36, depthWrite: false, blending: THREE.AdditiveBlending
+            })));
+
+            // Молодые голубые звёзды Трапеции Ориона в центре
+            const trapGeo = new THREE.BufferGeometry();
+            const trapPos = new Float32Array(45 * 3);
+            for (let i = 0; i < 45; i++) {
+                trapPos[i * 3] = (Math.random() - 0.5) * 32;
+                trapPos[i * 3 + 1] = (Math.random() - 0.5) * 24;
+                trapPos[i * 3 + 2] = (Math.random() - 0.5) * 32;
+            }
+            trapGeo.setAttribute('position', new THREE.BufferAttribute(trapPos, 3));
+            nebulaGroup.add(new THREE.Points(trapGeo, new THREE.PointsMaterial({
+                map: createGlowTexture('rgba(255,255,255,1)', 'rgba(147,197,253,0.8)', 'rgba(0,0,0,0)', 64),
+                size: 5.5, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+            })));
+
+            const hitbox = new THREE.Mesh(
+                new THREE.SphereGeometry(28, 16, 16),
+                new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+            );
+            hitbox.userData = { celestialId: data.id };
+            nebulaGroup.add(hitbox);
+            clickableMeshes.push(hitbox);
+
+            const labelEl = createLabelElement(data);
+            const obj = { data, pivot: nebulaGroup, mesh: hitbox, angle: 0, labelEl, moons: [] };
+            celestialObjects.push(obj);
+            labelElements.push(obj);
+        }
+
+        // =========================================================================
+        // 8. ЧЁРНЫЕ ДЫРЫ: СТРЕЛЕЦ A* (В ЦЕНТРЕ МЛЕЧНОГО ПУТИ) И TON 618 (ГИПЕРКВАЗАР)
+        // =========================================================================
+        function buildBlackHoleObject(data) {
+            const R = data.radius;
+            const isTon = data.bhStyle === 'ton618';
+
+            const group = new THREE.Group();
+            group.position.copy(data.position);
+            group.rotation.set(isTon ? 0.32 : 0.24, isTon ? -0.25 : 0.15, isTon ? 0.22 : -0.18);
+            scene.add(group);
+
+            const horizonHitbox = new THREE.Mesh(
+                new THREE.SphereGeometry(R * 1.5, 24, 24),
+                new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+            );
+            horizonHitbox.userData = { celestialId: data.id };
+            group.add(horizonHitbox);
+            clickableMeshes.push(horizonHitbox);
+
+            const raymarchMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTime: { value: 0 },
+                    uR: { value: R },
+                    uInvModelMatrix: { value: new THREE.Matrix4() },
+                    uHotCol: { value: isTon ? new THREE.Color(1.9, 2.35, 2.85) : new THREE.Color(2.55, 2.30, 1.85) },
+                    uMidCol: { value: isTon ? new THREE.Color(1.65, 1.15, 0.55) : new THREE.Color(1.85, 0.85, 0.22) },
+                    uOutCol: { value: isTon ? new THREE.Color(0.95, 0.28, 0.12) : new THREE.Color(0.72, 0.16, 0.04) }
+                },
+                vertexShader: `
+                    varying vec3 vWorldPos;
+                    void main() {
+                        vec4 wp = modelMatrix * vec4(position, 1.0);
+                        vWorldPos = wp.xyz;
+                        gl_Position = projectionMatrix * viewMatrix * wp;
+                    }
+                `,
+                fragmentShader: `
+                    uniform float uTime;
+                    uniform float uR;
+                    uniform mat4 uInvModelMatrix;
+                    uniform vec3 uHotCol;
+                    uniform vec3 uMidCol;
+                    uniform vec3 uOutCol;
+                    varying vec3 vWorldPos;
+
+                    float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+                    float noise(vec2 p) {
+                        vec2 i = floor(p), f = fract(p);
+                        f = f * f * (3.0 - 2.0 * f);
+                        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+                    }
+                    float fbm(vec2 p) {
+                        float v = 0.0, a = 0.5;
+                        for (int i = 0; i < 4; i++) {
+                            v += a * noise(p);
+                            p *= 2.06;
+                            a *= 0.5;
+                        }
+                        return v;
+                    }
+
+                    void main() {
+                        vec3 ro = (uInvModelMatrix * vec4(cameraPosition, 1.0)).xyz / uR;
+                        vec3 fragLocal = (uInvModelMatrix * vec4(vWorldPos, 1.0)).xyz / uR;
+                        vec3 rd = normalize(fragLocal - ro);
+
+                        float boundR = 6.0;
+                        float b = dot(ro, rd);
+                        float c = dot(ro, ro) - boundR * boundR;
+                        float disc = b * b - c;
+                        if (disc < 0.0) discard;
+                        float sqrtD = sqrt(disc);
+                        float tStart = max(0.0, -b - sqrtD);
+
+                        vec3 p = ro + rd * tStart;
+                        vec3 v = rd;
+                        vec3 Lvec = cross(p, v);
+                        float h2 = dot(Lvec, Lvec);
+
+                        vec3 accumCol = vec3(0.0);
+                        float accumAlpha = 0.0;
+                        bool captured = false;
+                        float minR = 100.0;
+
+                        for (int i = 0; i < 68; i++) {
+                            float r2 = dot(p, p);
+                            float r = sqrt(r2);
+                            minR = min(minR, r);
+
+                            if (r < 1.03) { captured = true; break; }
+                            if (r > 6.2 && dot(p, v) > 0.0) break;
+
+                            float dt = clamp(r * 0.075, 0.035, 0.34);
+                            dt = min(dt, max(0.03, abs(p.y) * 0.55 + 0.04));
+
+                            vec3 acc = -1.5 * h2 * p / (r2 * r2 * r);
+                            v = normalize(v + acc * dt);
+                            vec3 nextP = p + v * dt;
+
+                            if (p.y * nextP.y <= 0.0) {
+                                float frac = abs(p.y) / (abs(p.y) + abs(nextP.y) + 1e-5);
+                                vec3 hit = mix(p, nextP, frac);
+                                float dist = length(hit.xz);
+
+                                if (dist > 1.62 && dist < 5.75) {
+                                    float tDisk = (dist - 1.62) / (5.75 - 1.62);
+                                    float ang = atan(hit.z, hit.x);
+                                    float swirl = ang + 5.8 / (tDisk + 0.28) - uTime * 1.15;
+
+                                    float n1 = fbm(vec2(dist * 2.1, swirl * 1.4));
+                                    float n2 = fbm(vec2(dist * 4.5 - uTime * 0.35, swirl * 2.8));
+                                    float filaments = smoothstep(0.22, 0.86, n1 * 0.65 + n2 * 0.35);
+
+                                    vec3 tangVel = normalize(vec3(-hit.z, 0.0, hit.x));
+                                    float doppler = dot(tangVel, -v);
+                                    float beaming = pow(clamp(1.0 + doppler * 0.52, 0.35, 1.85), 2.1);
+
+                                    vec3 dCol = mix(uHotCol, uMidCol, smoothstep(0.0, 0.38, tDisk));
+                                    dCol = mix(dCol, uOutCol, smoothstep(0.38, 1.0, tDisk));
+                                    dCol *= mix(vec3(1.15, 0.72, 0.48), vec3(0.96, 1.02, 1.16), doppler * 0.5 + 0.5);
+
+                                    float edgeFade = smoothstep(0.0, 0.08, tDisk) * smoothstep(1.0, 0.20, tDisk);
+                                    float sampleAlpha = edgeFade * (0.28 + 0.72 * filaments) * 0.82;
+
+                                    accumCol += (1.0 - accumAlpha) * dCol * beaming * (0.65 + 0.75 * filaments) * sampleAlpha;
+                                    accumAlpha += (1.0 - accumAlpha) * sampleAlpha;
+                                }
+                            }
+                            p = nextP;
+                            if (accumAlpha > 0.985) break;
+                        }
+
+                        if (!captured) {
+                            float photonGlow = exp(-pow((minR - 1.06) * 14.0, 2.0)) * 0.88;
+                            accumCol += (1.0 - accumAlpha) * uHotCol * 0.9 * photonGlow;
+                            accumAlpha = clamp(accumAlpha + photonGlow * 0.55, 0.0, 1.0);
+                        }
+
+                        if (captured) {
+                            gl_FragColor = vec4(accumCol, 1.0);
+                        } else {
+                            if (accumAlpha < 0.005) discard;
+                            gl_FragColor = vec4(accumCol / max(accumAlpha, 0.001), clamp(accumAlpha, 0.0, 1.0));
+                        }
+                    }
+                `,
+                side: THREE.BackSide,
+                transparent: true,
+                depthWrite: false,
+                blending: THREE.NormalBlending
+            });
+            group.add(new THREE.Mesh(new THREE.SphereGeometry(R * 6.05, 48, 48), raymarchMat));
+
+            // Релятивистские потоки плазмы
+            const infCount = isTon ? 1300 : 900;
             const infVerts = infCount * 2;
             const infPos = new Float32Array(infVerts * 3);
             const infSeed = new Float32Array(infVerts);
             const infAng = new Float32Array(infVerts);
             const infEnd = new Float32Array(infVerts);
-
             for (let i = 0; i < infCount; i++) {
                 const seed = Math.random();
                 const ang = Math.random() * Math.PI * 2;
                 for (let v = 0; v < 2; v++) {
                     const idx = i * 2 + v;
-                    infSeed[idx] = seed;
-                    infAng[idx] = ang;
-                    infEnd[idx] = v === 0 ? 1.0 : 0.0;
+                    infSeed[idx] = seed; infAng[idx] = ang; infEnd[idx] = v === 0 ? 1.0 : 0.0;
                 }
             }
-
             const infGeo = new THREE.BufferGeometry();
             infGeo.setAttribute('position', new THREE.BufferAttribute(infPos, 3));
             infGeo.setAttribute('aSeed', new THREE.BufferAttribute(infSeed, 1));
             infGeo.setAttribute('aAng', new THREE.BufferAttribute(infAng, 1));
             infGeo.setAttribute('aEnd', new THREE.BufferAttribute(infEnd, 1));
 
-            bhInfallStreaksMat = new THREE.ShaderMaterial({
+            const infallMat = new THREE.ShaderMaterial({
                 uniforms: { uTime: { value: 0 }, uR: { value: R } },
                 vertexShader: `
-                    attribute float aSeed;
-                    attribute float aAng;
-                    attribute float aEnd;
-                    uniform float uTime;
-                    uniform float uR;
-                    varying float vLife;
-                    varying float vEnd;
+                    attribute float aSeed; attribute float aAng; attribute float aEnd;
+                    uniform float uTime; uniform float uR;
+                    varying float vLife; varying float vEnd;
                     void main() {
-                        float baseLife = fract(aSeed + uTime * 0.18);
-                        float life = max(0.0, baseLife - (1.0 - aEnd) * 0.075);
-                        vLife = baseLife;
-                        vEnd = aEnd;
-
-                        float rad = mix(uR * 5.4, uR * 1.12, life);
-                        float ang = aAng + life * 7.2;
-                        vec3 p = vec3(cos(ang) * rad, (aSeed - 0.5) * uR * 0.42 * (1.0 - life), sin(ang) * rad);
+                        float baseLife = fract(aSeed + uTime * 0.16);
+                        float life = max(0.0, baseLife - (1.0 - aEnd) * 0.065);
+                        vLife = baseLife; vEnd = aEnd;
+                        float rad = mix(uR * 5.6, uR * 1.65, life);
+                        float ang = aAng + life * 7.8;
+                        vec3 p = vec3(cos(ang) * rad, (aSeed - 0.5) * uR * 0.18 * (1.0 - life), sin(ang) * rad);
                         gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
                     }
                 `,
                 fragmentShader: `
-                    varying float vLife;
-                    varying float vEnd;
+                    varying float vLife; varying float vEnd;
                     void main() {
-                        vec3 col = mix(vec3(1.1, 0.28, 0.05), vec3(2.1, 1.9, 1.5), vLife * vEnd);
-                        float alpha = sin(vLife * 3.14159) * vEnd * 0.78;
-                        gl_FragColor = vec4(col, alpha);
+                        vec3 col = mix(vec3(1.1, 0.35, 0.08), vec3(2.1, 1.95, 1.55), vLife * vEnd);
+                        gl_FragColor = vec4(col, sin(vLife * 3.14159) * vEnd * 0.45);
                     }
                 `,
                 transparent: true,
                 depthWrite: false,
                 blending: THREE.AdditiveBlending
             });
-            blackHoleGroup.add(new THREE.LineSegments(infGeo, bhInfallStreaksMat));
+            group.add(new THREE.LineSegments(infGeo, infallMat));
+
+            // Релятивистские джеты гиперквазара для TON 618
+            let jetMat = null;
+            if (isTon) {
+                jetMat = new THREE.ShaderMaterial({
+                    uniforms: { uTime: { value: 0 } },
+                    vertexShader: `
+                        varying vec2 vUv;
+                        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+                    `,
+                    fragmentShader: `
+                        uniform float uTime;
+                        varying vec2 vUv;
+                        void main() {
+                            float flow = 0.72 + 0.28 * sin(vUv.y * 24.0 - uTime * 6.5);
+                            float fade = pow(1.0 - vUv.y, 1.5) * smoothstep(0.0, 0.08, vUv.y);
+                            vec3 col = mix(vec3(0.35, 0.65, 1.9), vec3(2.0, 2.2, 2.6), pow(1.0 - vUv.y, 2.5));
+                            gl_FragColor = vec4(col * flow, fade * 0.62);
+                        }
+                    `,
+                    transparent: true,
+                    depthWrite: false,
+                    side: THREE.DoubleSide,
+                    blending: THREE.AdditiveBlending
+                });
+                const jetUp = new THREE.ConeGeometry(R * 0.85, R * 16.0, 28, 1, true);
+                jetUp.translate(0, R * 8.0 + R * 1.1, 0);
+                group.add(new THREE.Mesh(jetUp, jetMat));
+
+                const jetDown = new THREE.ConeGeometry(R * 0.85, R * 16.0, 28, 1, true);
+                jetDown.rotateX(Math.PI);
+                jetDown.translate(0, -(R * 8.0 + R * 1.1), 0);
+                group.add(new THREE.Mesh(jetDown, jetMat));
+            }
 
             const labelEl = createLabelElement(data);
-            const obj = { data, pivot: blackHoleGroup, mesh: horizonMesh, angle: 0, labelEl, moons: [] };
+            const obj = { data, pivot: group, mesh: horizonHitbox, angle: 0, labelEl, moons: [] };
             celestialObjects.push(obj);
             labelElements.push(obj);
+            blackHoleSystems.push({ group, raymarchMat, infallMat, jetMat });
+        }
+
+        function createAllBlackHoles() {
+            CELESTIAL_DATA.filter(c => c.isBlackHole).forEach(buildBlackHoleObject);
         }
 
         // =========================================================================
@@ -2222,7 +3282,12 @@
             obj.mesh.getWorldPosition(worldPos);
             lastTrackedPos.copy(worldPos);
 
-            const distMult = obj.data.id === 'blackhole' ? 4.8 : (obj.data.id === 'saturn' ? 3.8 : 3.4);
+            const distMult = obj.data.isBlackHole ? 5.2
+                           : obj.data.isGalaxy ? 5.6
+                           : obj.data.id === 'pulsar' ? 7.5
+                           : obj.data.id === 'nebula' ? 3.8
+                           : obj.data.id === 'comet' ? 7.5
+                           : (obj.data.id === 'saturn' ? 3.8 : 3.4);
             const offset = new THREE.Vector3(
                 obj.data.radius * distMult * 0.85,
                 obj.data.radius * distMult * 0.42,
@@ -2237,6 +3302,7 @@
             updateDockActive(obj.data.id);
             document.getElementById('btn-solar').classList.remove('active');
             document.getElementById('btn-galaxy').classList.remove('active');
+            document.getElementById('btn-universe').classList.remove('active');
             document.getElementById('view-status').textContent = `Фокус • ${obj.data.name}`;
         }
 
@@ -2259,22 +3325,35 @@
         function flyToSolarSystem() {
             closeInfoPanel();
             cameraTransition.targetLookAt.set(0, 0, 0);
-            cameraTransition.targetPos.set(0, 125, 255);
+            cameraTransition.targetPos.set(0, 260, 560);
             cameraTransition.active = true;
             document.getElementById('btn-solar').classList.add('active');
             document.getElementById('btn-galaxy').classList.remove('active');
+            document.getElementById('btn-universe').classList.remove('active');
             document.getElementById('view-status').textContent = 'Солнечная система • Общий обзор';
         }
 
         function flyToMilkyWay() {
             closeInfoPanel();
-            cameraTransition.targetLookAt.set(160, 0, -180);
-            cameraTransition.targetPos.set(220, 1150, 1650);
+            cameraTransition.targetLookAt.set(2600, 180, -3100);
+            cameraTransition.targetPos.set(2900, 3200, 2800);
             cameraTransition.active = true;
             updateDockActive('milkyway');
             document.getElementById('btn-galaxy').classList.add('active');
             document.getElementById('btn-solar').classList.remove('active');
-            document.getElementById('view-status').textContent = 'Галактика Млечный Путь • Масштаб 100 000 св. лет';
+            document.getElementById('btn-universe').classList.remove('active');
+            document.getElementById('view-status').textContent = 'Галактика Млечный Путь • Центр: Стрелец A*';
+        }
+
+        function flyToUniverse() {
+            closeInfoPanel();
+            cameraTransition.targetLookAt.set(-800, 0, -1500);
+            cameraTransition.targetPos.set(-1200, 8800, 17500);
+            cameraTransition.active = true;
+            document.getElementById('btn-universe').classList.add('active');
+            document.getElementById('btn-galaxy').classList.remove('active');
+            document.getElementById('btn-solar').classList.remove('active');
+            document.getElementById('view-status').textContent = 'Местная группа галактик • Межгалактический масштаб';
         }
 
         function buildPlanetDock() {
@@ -2352,6 +3431,7 @@
 
             document.getElementById('btn-solar').addEventListener('click', flyToSolarSystem);
             document.getElementById('btn-galaxy').addEventListener('click', flyToMilkyWay);
+            document.getElementById('btn-universe').addEventListener('click', flyToUniverse);
             document.getElementById('btn-close-info').addEventListener('click', closeInfoPanel);
             document.getElementById('btn-free-flight').addEventListener('click', flyToSolarSystem);
             document.getElementById('btn-saturn-rings').addEventListener('click', flyToSaturnRingRocks);
@@ -2360,6 +3440,15 @@
                 showOrbits = !showOrbits;
                 e.currentTarget.classList.toggle('active', showOrbits);
                 orbitLines.forEach(line => { line.visible = showOrbits; });
+            });
+
+            document.getElementById('btn-constellations').addEventListener('click', (e) => {
+                showConstellations = !showConstellations;
+                e.currentTarget.classList.toggle('active', showConstellations);
+                if (constellationGroup) constellationGroup.visible = showConstellations;
+                if (!showConstellations) {
+                    constellationLabels.forEach(cl => { cl.el.style.opacity = '0'; });
+                }
             });
 
             document.getElementById('btn-labels').addEventListener('click', (e) => {
@@ -2403,33 +3492,62 @@
         // 10. ГЛАВНЫЙ ЦИКЛ АНИМАЦИИ
         // =========================================================================
         function updateLabels() {
-            if (!showLabels) return;
             const v = new THREE.Vector3();
             const widthHalf = window.innerWidth / 2;
             const heightHalf = window.innerHeight / 2;
 
-            labelElements.forEach(obj => {
-                obj.mesh.getWorldPosition(v);
-                v.y += obj.data.radius * 1.28;
-                v.project(camera);
+            if (showLabels) {
+                labelElements.forEach(obj => {
+                    obj.mesh.getWorldPosition(v);
+                    const distToCam = camera.position.distanceTo(v);
 
-                if (v.z > 1) {
-                    obj.labelEl.style.opacity = '0';
-                    return;
-                }
+                    // Скрываем подписи планет при сильном отдалении в межгалактический масштаб, чтобы не засорять пустоту
+                    if (!obj.data.isGalaxy && !obj.data.isBlackHole && obj.data.id !== 'sun' && distToCam > 4200) {
+                        obj.labelEl.style.opacity = '0';
+                        return;
+                    }
 
-                const x = (v.x * widthHalf) + widthHalf;
-                const y = -(v.y * heightHalf) + heightHalf;
+                    v.y += obj.data.radius * (obj.data.isGalaxy ? 0.55 : 1.28);
+                    v.project(camera);
 
-                if (x < -40 || x > window.innerWidth + 40 || y < -40 || y > window.innerHeight + 40) {
-                    obj.labelEl.style.opacity = '0';
-                    return;
-                }
+                    if (v.z > 1) {
+                        obj.labelEl.style.opacity = '0';
+                        return;
+                    }
 
-                obj.labelEl.style.left = `${x}px`;
-                obj.labelEl.style.top = `${y}px`;
-                obj.labelEl.style.opacity = (focusedObj && focusedObj.data.id === obj.data.id) ? '0' : '0.88';
-            });
+                    const x = (v.x * widthHalf) + widthHalf;
+                    const y = -(v.y * heightHalf) + heightHalf;
+
+                    if (x < -40 || x > window.innerWidth + 40 || y < -40 || y > window.innerHeight + 40) {
+                        obj.labelEl.style.opacity = '0';
+                        return;
+                    }
+
+                    obj.labelEl.style.left = `${x}px`;
+                    obj.labelEl.style.top = `${y}px`;
+                    const baseOpacity = (obj.data.isGalaxy && distToCam > 7000) ? '0.52' : '0.85';
+                    obj.labelEl.style.opacity = (focusedObj && focusedObj.data.id === obj.data.id) ? '0' : baseOpacity;
+                });
+            }
+
+            if (showConstellations) {
+                constellationLabels.forEach(cl => {
+                    v.copy(cl.pos).project(camera);
+                    if (v.z > 1) {
+                        cl.el.style.opacity = '0';
+                        return;
+                    }
+                    const x = (v.x * widthHalf) + widthHalf;
+                    const y = -(v.y * heightHalf) + heightHalf;
+                    if (x < -40 || x > window.innerWidth + 40 || y < -40 || y > window.innerHeight + 40) {
+                        cl.el.style.opacity = '0';
+                        return;
+                    }
+                    cl.el.style.left = `${x}px`;
+                    cl.el.style.top = `${y}px`;
+                    cl.el.style.opacity = '0.48';
+                });
+            }
         }
 
         function animate() {
@@ -2439,14 +3557,35 @@
             const activeDt = isPaused ? 0 : dt * timeScale;
             simTime += dt;
 
-            // Плавное вращение Млечного Пути и пояса астероидов
+            // Плавное вращение Млечного Пути, других галактик и пояса астероидов
             if (galaxyGroup) galaxyGroup.rotation.y += dt * 0.004;
+            otherGalaxies.forEach(g => { g.group.rotation.y += dt * g.speed; });
             if (asteroidBeltMesh) asteroidBeltMesh.rotation.y += activeDt * 0.012;
+            if (nebulaGroup) nebulaGroup.rotation.y += dt * 0.012;
+
+            // Быстрое вращение Крабовидного пульсара
+            if (pulsarSystem) {
+                pulsarSystem.spinGroup.rotation.y += dt * 7.5;
+                pulsarSystem.beamMat.uniforms.uTime.value = simTime;
+            }
+
+            // Движение Кометы Галлея по вытянутой орбите + разворот хвостов от Солнца
+            if (cometSystem) {
+                cometSystem.obj.angle += activeDt * 0.22;
+                const t = cometSystem.obj.angle;
+                const cx = Math.cos(t) * cometSystem.a - cometSystem.cOffset;
+                const cz = Math.sin(t) * cometSystem.b;
+                const cy = Math.sin(t) * 85;
+                cometSystem.pivot.position.set(cx, cy, cz);
+                // Хвост всегда направлен строго прочь от Солнца (0,0,0)
+                const away = cometSystem.pivot.position.clone().multiplyScalar(2.0);
+                cometSystem.tailGroup.lookAt(away);
+            }
 
             // Обновление орбит и вращения планет
             celestialObjects.forEach(obj => {
                 const d = obj.data;
-                if (d.isBlackHole) return;
+                if (d.isBlackHole || d.isGalaxy || d.isDeepObject || d.isComet) return;
 
                 if (d.distance > 0) {
                     obj.angle += d.orbitSpeed * activeDt * 14.0;
@@ -2463,15 +3602,16 @@
             });
 
             if (earthCloudsMesh) earthCloudsMesh.rotation.y += activeDt * 0.08;
-            if (saturnRocksMesh) saturnRocksMesh.rotation.y += activeDt * 0.055;
+            if (earthShaderMat) earthShaderMat.uniforms.uCloudOffset.value = (earthShaderMat.uniforms.uCloudOffset.value + activeDt * 0.012) % 1.0;
 
-            // Обновление позиции Сатурна в шейдере тени на кольцах
-            if (saturnRingShaderMat && saturnMeshRef) {
-                saturnMeshRef.getWorldPosition(saturnRingShaderMat.uniforms.uPlanetCenter.value);
+            // Обновление 24 000 трёхмерных астероидов в кольцах Сатурна и тени планеты
+            if (saturnRocksMat && saturnMeshRef) {
+                saturnRocksMat.uniforms.uTime.value += activeDt * 1.4;
+                saturnMeshRef.getWorldPosition(saturnRocksMat.uniforms.uPlanetCenter.value);
             }
 
-            // Сопровождение выбранной планеты
-            if (focusedObj && !focusedObj.data.isBlackHole) {
+            // Сопровождение выбранной планеты или кометы
+            if (focusedObj && !focusedObj.data.isBlackHole && !focusedObj.data.isGalaxy && !focusedObj.data.isDeepObject) {
                 const curPos = new THREE.Vector3();
                 focusedObj.mesh.getWorldPosition(curPos);
                 const delta = curPos.clone().sub(lastTrackedPos);
@@ -2505,9 +3645,13 @@
             if (solarWindStreaksMat) solarWindStreaksMat.uniforms.uTime.value = simTime;
             solarFlareMats.forEach(m => { m.uniforms.uTime.value = simTime; });
 
-            if (bhDiskMat) bhDiskMat.uniforms.uTime.value = simTime;
-            if (bhLensingMat) bhLensingMat.uniforms.uTime.value = simTime;
-            if (bhInfallStreaksMat) bhInfallStreaksMat.uniforms.uTime.value = simTime;
+            blackHoleSystems.forEach(bh => {
+                bh.group.updateMatrixWorld();
+                bh.raymarchMat.uniforms.uTime.value = simTime;
+                bh.raymarchMat.uniforms.uInvModelMatrix.value.copy(bh.group.matrixWorld).invert();
+                bh.infallMat.uniforms.uTime.value = simTime;
+                if (bh.jetMat) bh.jetMat.uniforms.uTime.value = simTime;
+            });
 
             controls.update();
             updateLabels();
